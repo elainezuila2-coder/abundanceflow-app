@@ -1,110 +1,132 @@
 "use client";
 
 /*
- * 🎯 FOCUS FLOW: Productivity Dashboard
+ * 💰 PLANNER FINANCEIRO LoA: Dashboard Principal
  *
- * Main dashboard for the productivity app showing:
- * - Daily goals and progress
- * - Quick actions (Start Pomodoro, Add Task, etc.)
- * - Recent activity and stats
- * - Motivational elements for entrepreneurs
+ * Dashboard do planner que combina método 50/30/20 com linguagem LoA:
+ * - Resumo dos 3 baldes (Essenciais/Prazeres/Abundância)
+ * - Visual "copo enchendo" do fundo de emergência
+ * - Micro-ação LoA diária
+ * - Mensagens motivacionais gentis
  */
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
-  Target,
-  Timer,
+  Wallet,
+  Heart,
+  Sparkles,
   Plus,
-  CheckSquare,
   TrendingUp,
-  Flame,
-  Play,
-  Calendar,
-  Zap,
-  Award,
+  Gift,
+  Target,
+  Coffee,
+  Smile,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
 import { useRouter } from "next/navigation";
-import { useTasks } from "@/hooks/use-tasks";
-import { usePomodoroSessions } from "@/hooks/use-pomodoro-sessions";
-import { useUserStats } from "@/hooks/use-user-stats";
 
-interface QuickAction {
-  title: string;
-  description: string;
+interface FinancialData {
+  rendaFixa: number;
+  rendaVariavel: number;
+  essenciais: number;
+  prazeres: number;
+  abundancia: number;
+  fundoEmergencia: number;
+  metaEmergencia: number;
+}
+
+interface MicroAcaoLoA {
+  titulo: string;
+  descricao: string;
   icon: React.ComponentType<{ className?: string }>;
-  color: string;
-  action: () => void;
+  categoria: "dinheiro" | "energia" | "gratidao";
 }
 
 const Home: React.FC = () => {
   const { user } = useAuth();
   const router = useRouter();
 
-  // Real data hooks
-  const { todayCompletedTasks, loading: tasksLoading } = useTasks();
-  const {
-    sessions,
-    todayPomodoros,
-    currentStreak,
-    loading: pomodoroLoading,
-  } = usePomodoroSessions();
-  const { userStats, loading: statsLoading } = useUserStats();
+  // Estado dos dados financeiros (temporário - depois virá do BaaS)
+  const [financialData] = useState<FinancialData>({
+    rendaFixa: 3500,
+    rendaVariavel: 800,
+    essenciais: 2150, // 50% de 4300
+    prazeres: 1290,   // 30% de 4300  
+    abundancia: 860,  // 20% de 4300
+    fundoEmergencia: 2500,
+    metaEmergencia: 12900, // 3x renda total
+  });
 
-  // Computed values
-  const isLoading = tasksLoading || pomodoroLoading || statsLoading;
-  const todayGoal = userStats.dailyGoals?.pomodoros || 8;
-  const weeklyGoal = userStats.dailyGoals?.weeklyPomodoros || 35;
+  const [microAcaoAtual, setMicroAcaoAtual] = useState<MicroAcaoLoA | null>(null);
 
-  // Calculate weekly pomodoros completed
-  const calculateWeeklyPomodoros = (): number => {
-    if (!sessions.length) return 0;
-
-    const startOfWeek = new Date();
-    startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay()); // Start of week (Sunday)
-    startOfWeek.setHours(0, 0, 0, 0);
-
-    return sessions.filter((session) => {
-      if (!session.startedAt || session.type !== "work" || !session.completed)
-        return false;
-      const sessionDate = session.startedAt.toDate();
-      return sessionDate >= startOfWeek;
-    }).length;
-  };
-
-  const weeklyPomodoros = calculateWeeklyPomodoros();
-
-  const quickActions: QuickAction[] = [
+  // Definir micro-ações como constante para evitar warning do useEffect
+  const microAcoesLoA = React.useMemo((): MicroAcaoLoA[] => [
     {
-      title: "Iniciar Pomodoro",
-      description: "Comece um ciclo de foco",
-      icon: Play,
-      color: "bg-blue-500",
-      action: () => router.push("/pomodoro"),
+      titulo: "Guardar R$ 5 hoje",
+      descricao: "Separe R$ 5 e declare: 'Minha abundância cresce a cada dia'",
+      icon: Wallet,
+      categoria: "dinheiro",
     },
     {
-      title: "Nova Tarefa",
-      description: "Adicione algo à sua lista",
-      icon: Plus,
-      color: "bg-green-500",
-      action: () => router.push("/tasks"),
+      titulo: "Gratidão financeira",
+      descricao: "Anote 3 coisas pelas quais você é grato financeiramente",
+      icon: Heart,
+      categoria: "gratidao",
     },
     {
-      title: "Ver Progresso",
-      description: "Acompanhe suas estatísticas",
-      icon: TrendingUp,
-      color: "bg-purple-500",
-      action: () => router.push("/progress"),
+      titulo: "Pedir desconto",
+      descricao: "Peça um desconto em alguma compra hoje com confiança",
+      icon: Gift,
+      categoria: "energia",
     },
     {
-      title: "Configurações",
-      description: "Personalize seu foco",
+      titulo: "Visualizar abundância",
+      descricao: "Passe 2 minutos visualizando suas metas financeiras realizadas",
+      icon: Star,
+      categoria: "energia",
+    },
+    {
+      titulo: "Revisar gastos",
+      descricao: "Revise um gasto com amor, sem julgamento, apenas consciência",
       icon: Target,
-      color: "bg-orange-500",
-      action: () => router.push("/settings"),
+      categoria: "dinheiro",
     },
-  ];
+    {
+      titulo: "Investir em você",
+      descricao: "Faça um pequeno investimento em seu bem-estar hoje",
+      icon: Sparkles,
+      categoria: "energia",
+    },
+  ], []);
+
+  useEffect(() => {
+    // Escolhe uma micro-ação baseada no dia
+    const hoje = new Date().getDate();
+    const indice = hoje % microAcoesLoA.length;
+    setMicroAcaoAtual(microAcoesLoA[indice]);
+  }, [microAcoesLoA]);
+
+  const rendaTotal = financialData.rendaFixa + financialData.rendaVariavel;
+  const progressoEmergencia = (financialData.fundoEmergencia / financialData.metaEmergencia) * 100;
+  
+  const getEmergencyMessage = (): string => {
+    if (progressoEmergencia >= 100) {
+      return "🌟 Sua reserva de emergência está completa! Que energia abundante!";
+    }
+    if (progressoEmergencia >= 75) {
+      return "✨ Quase lá! Sua energia de abundância está se manifestando lindamente";
+    }
+    if (progressoEmergencia >= 50) {
+      return "🌱 Sua reserva está crescendo! Continue nutrindo essa energia próspera";
+    }
+    if (progressoEmergencia >= 25) {
+      return "🌅 Cada R$ guardado é um passo em direção à sua segurança financeira";
+    }
+    return "🌿 Você está começando sua jornada de abundância. Cada início é sagrado!";
+  };
 
   const getGreeting = (): string => {
     const hour = new Date().getHours();
@@ -113,238 +135,216 @@ const Home: React.FC = () => {
     return "Boa noite";
   };
 
-  const getMotivationalMessage = (): string => {
-    if (todayPomodoros >= todayGoal) {
-      return "🎉 Meta diária alcançada! Você está arrasando!";
-    }
-
-    if (currentStreak >= 7) {
-      return `🔥 ${currentStreak} dias seguidos! Continue assim!`;
-    }
-
-    if (todayPomodoros === 0) {
-      return "💪 Que tal começar com um Pomodoro?";
-    }
-
-    return "🚀 Vamos manter o foco e a produtividade!";
-  };
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <Target className="h-8 w-8 animate-pulse mx-auto mb-2 text-blue-500" />
-          <p>Carregando seu dashboard...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-background">
+    <div className="bg-background min-h-screen">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-6">
+      <div className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-6">
         <div className="max-w-md mx-auto">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-xl font-bold">
                 {getGreeting()}
-                {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}
-                !
+                {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}!
               </h1>
-              <p className="text-blue-100 text-sm">
-                {new Date().toLocaleDateString("pt-BR", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                })}
+              <p className="text-emerald-100 text-sm">
+                Sua jornada de abundância consciente
               </p>
             </div>
 
             <div className="text-right">
               <div className="flex items-center gap-1">
-                <Flame className="h-4 w-4" />
-                <span className="font-bold">{currentStreak}</span>
+                <Sparkles className="h-4 w-4" />
+                <span className="font-bold">R$ {rendaTotal.toLocaleString()}</span>
               </div>
-              <p className="text-xs text-blue-100">dias seguidos</p>
+              <p className="text-xs text-emerald-100">renda mensal</p>
             </div>
           </div>
 
-          {/* Daily Progress */}
+          {/* Progresso do Fundo de Emergência - Visual "Copo Enchendo" */}
           <div className="bg-white/10 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm">Meta diária de Pomodoros</span>
+              <span className="text-sm">Balde da Abundância</span>
               <span className="text-sm font-bold">
-                {todayPomodoros}/{todayGoal}
+                R$ {financialData.fundoEmergencia.toLocaleString()} / R$ {financialData.metaEmergencia.toLocaleString()}
               </span>
             </div>
-            <div className="w-full bg-white/20 rounded-full h-2">
-              <div
-                className="bg-white rounded-full h-2 transition-all duration-500"
-                style={{
-                  width: `${Math.min(
-                    (todayPomodoros / todayGoal) * 100,
-                    100
-                  )}%`,
-                }}
-              />
+            
+            {/* Visual do Copo Enchendo */}
+            <div className="relative">
+              <div className="w-full bg-white/20 rounded-full h-6 overflow-hidden">
+                <div
+                  className="bg-gradient-to-r from-yellow-300 to-yellow-400 rounded-full h-6 transition-all duration-1000 flex items-center justify-end pr-2"
+                  style={{ width: `${Math.min(progressoEmergencia, 100)}%` }}
+                >
+                  {progressoEmergencia > 15 && (
+                    <span className="text-xs font-bold text-yellow-800">
+                      {Math.round(progressoEmergencia)}%
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-blue-100 mt-2">
-              {getMotivationalMessage()}
+            
+            <p className="text-xs text-emerald-100 mt-2">
+              {getEmergencyMessage()}
             </p>
           </div>
         </div>
       </div>
 
       <div className="max-w-md mx-auto p-4 pb-20 space-y-6">
-        {/* Today's Stats */}
-        <section className="grid grid-cols-2 gap-4">
-          <div className="bg-card rounded-xl border p-4 text-center">
-            <div className="flex items-center justify-center mb-2">
-              <Timer className="h-6 w-6 text-blue-500" />
-            </div>
-            <p className="text-2xl font-bold text-blue-600">{todayPomodoros}</p>
-            <p className="text-xs text-muted-foreground">Pomodoros hoje</p>
-            <div className="mt-2 bg-blue-100 rounded-full h-1">
-              <div
-                className="bg-blue-500 rounded-full h-1 transition-all"
-                style={{
-                  width: `${Math.min(
-                    (todayPomodoros / todayGoal) * 100,
-                    100
-                  )}%`,
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="bg-card rounded-xl border p-4 text-center">
-            <div className="flex items-center justify-center mb-2">
-              <CheckSquare className="h-6 w-6 text-green-500" />
-            </div>
-            <p className="text-2xl font-bold text-green-600">
-              {todayCompletedTasks.length}
-            </p>
-            <p className="text-xs text-muted-foreground">Tarefas concluídas</p>
-            <div className="mt-2 bg-green-100 rounded-full h-1">
-              <div
-                className="bg-green-500 rounded-full h-1 transition-all"
-                style={{
-                  width: `${Math.min(
-                    (todayCompletedTasks.length / 10) * 100,
-                    100
-                  )}%`,
-                }}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Quick Actions */}
+        {/* Os 3 Baldes */}
         <section>
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-            <Zap className="h-5 w-5" />
+            <Target className="h-5 w-5" />
+            Seus 3 Baldes da Prosperidade
+          </h2>
+          
+          <div className="space-y-3">
+            {/* Essenciais */}
+            <Card className="border-l-4 border-l-blue-500">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-lg">
+                      <Wallet className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Essenciais (50%)</h3>
+                      <p className="text-sm text-muted-foreground">Necessidades básicas</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-lg font-bold text-blue-600">
+                      R$ {financialData.essenciais.toLocaleString()}
+                    </p>
+                    <p className="text-xs text-muted-foreground">disponível</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Prazeres */}
+            <Card className="border-l-4 border-l-pink-500">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-pink-100 dark:bg-pink-900/30 p-2 rounded-lg">
+                      <Heart className="h-5 w-5 text-pink-600 dark:text-pink-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Prazeres (30%)</h3>
+                      <p className="text-sm text-muted-foreground">Desejos e diversão</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-lg font-bold text-pink-600">
+                      R$ {financialData.prazeres.toLocaleString()}
+                    </p>
+                    <p className="text-xs text-muted-foreground">para aproveitar</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Abundância */}
+            <Card className="border-l-4 border-l-emerald-500">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-emerald-100 dark:bg-emerald-900/30 p-2 rounded-lg">
+                      <Sparkles className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Abundância (20%)</h3>
+                      <p className="text-sm text-muted-foreground">Futuro próspero</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-lg font-bold text-emerald-600">
+                      R$ {financialData.abundancia.toLocaleString()}
+                    </p>
+                    <p className="text-xs text-muted-foreground">investindo</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Micro-ação LoA do Dia */}
+        {microAcaoAtual && (
+          <section>
+            <Card className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-yellow-200 dark:border-yellow-800">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-yellow-800 dark:text-yellow-200">
+                  <microAcaoAtual.icon className="h-5 w-5" />
+                  Micro-gesto de Prosperidade Hoje
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <h3 className="font-semibold mb-2">{microAcaoAtual.titulo}</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  {microAcaoAtual.descricao}
+                </p>
+                <Button 
+                  size="sm"
+                  className="bg-yellow-500 hover:bg-yellow-600 text-white"
+                >
+                  <Smile className="h-4 w-4 mr-2" />
+                  Feito! ✨
+                </Button>
+              </CardContent>
+            </Card>
+          </section>
+        )}
+
+        {/* Ações Rápidas */}
+        <section>
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Coffee className="h-5 w-5" />
             Ações Rápidas
           </h2>
+          
           <div className="grid grid-cols-2 gap-3">
-            {quickActions.map((action, index) => (
-              <div
-                key={index}
-                className="bg-card rounded-xl border p-4 cursor-pointer hover:shadow-lg transition-all active:scale-95"
-                onClick={action.action}
-              >
-                <div
-                  className={`w-12 h-12 ${action.color} rounded-xl flex items-center justify-center mb-3`}
-                >
-                  <action.icon className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-sm mb-1">{action.title}</h3>
-                <p className="text-xs text-muted-foreground leading-tight">
-                  {action.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Weekly Goal */}
-        <section className="bg-gradient-to-r from-orange-50 to-red-50 dark:from-transparent dark:to-transparent dark:bg-card rounded-xl p-5 border border-orange-100 dark:border-border">
-          <div className="flex items-center gap-3 mb-4">
-            <Calendar className="h-6 w-6 text-orange-500" />
-            <div>
-              <h3 className="font-semibold">Meta Semanal</h3>
-              <p className="text-sm text-muted-foreground">
-                Complete {weeklyGoal} pomodoros esta semana
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span>Progresso</span>
-              <span className="font-medium">
-                {weeklyPomodoros} / {weeklyGoal}
-              </span>
-            </div>
-            <div className="w-full bg-orange-200 dark:bg-muted/30 rounded-full h-2">
-              <div
-                className="bg-gradient-to-r from-orange-500 to-red-500 rounded-full h-2 transition-all"
-                style={{
-                  width: `${Math.min(
-                    (weeklyPomodoros / weeklyGoal) * 100,
-                    100
-                  )}%`,
-                }}
-              />
-            </div>
-            {weeklyPomodoros >= weeklyGoal ? (
-              <p className="text-xs text-green-500">
-                🎉 Meta semanal alcançada! Parabéns!
-              </p>
-            ) : (
-              <p className="text-xs text-orange-500">
-                Faltam {weeklyGoal - weeklyPomodoros} para completar! 🎯
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* Achievement Badge */}
-        <section className="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-transparent dark:to-transparent dark:bg-card rounded-xl p-5 border border-yellow-200 dark:border-border">
-          <div className="text-center">
-            <Award className="h-8 w-8 text-yellow-500 mx-auto mb-2" />
-            <h3 className="font-semibold text-yellow-800 dark:text-foreground">
-              Conquista Desbloqueada!
-            </h3>
-            <p className="text-sm text-yellow-700 dark:text-muted-foreground mb-3">
-              🔥 Streak de {currentStreak} dias consecutivos
-            </p>
-            <Button
-              size="sm"
-              className="bg-yellow-500 hover:bg-yellow-600 dark:bg-primary dark:hover:bg-primary/90 text-white"
-              onClick={() => router.push("/progress")}
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-all active:scale-95"
+              onClick={() => router.push('/renda')}
             >
-              Ver Todas as Conquistas
-            </Button>
+              <CardContent className="p-4 text-center">
+                <Plus className="h-8 w-8 text-emerald-500 mx-auto mb-2" />
+                <h3 className="font-semibold text-sm">Atualizar Renda</h3>
+                <p className="text-xs text-muted-foreground">Cadastrar entradas</p>
+              </CardContent>
+            </Card>
+
+            <Card 
+              className="cursor-pointer hover:shadow-lg transition-all active:scale-95"
+              onClick={() => router.push('/progress')}
+            >
+              <CardContent className="p-4 text-center">
+                <TrendingUp className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                <h3 className="font-semibold text-sm">Ver Progresso</h3>
+                <p className="text-xs text-muted-foreground">Acompanhar evolução</p>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
-        {/* Tip of the Day */}
-        <section className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-transparent dark:to-transparent dark:bg-card rounded-xl p-5 border border-indigo-100 dark:border-border">
-          <div className="flex items-start gap-3">
-            <div className="bg-indigo-100 dark:bg-muted rounded-full p-2">
-              <Target className="h-4 w-4 text-indigo-600 dark:text-primary" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-indigo-800 dark:text-foreground mb-1">
-                💡 Dica do Dia
+        {/* Mensagem Motivacional */}
+        <section>
+          <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border-purple-200 dark:border-purple-800">
+            <CardContent className="p-4 text-center">
+              <Sparkles className="h-6 w-6 text-purple-600 dark:text-purple-400 mx-auto mb-2" />
+              <h3 className="font-semibold text-purple-800 dark:text-purple-200 mb-2">
+                💫 Lembrete de Abundância
               </h3>
-              <p className="text-sm text-indigo-700 dark:text-muted-foreground">
-                Faça pausas de 5 minutos entre os Pomodoros. Levante, alongue-se
-                ou hidrate-se para manter o foco ao máximo!
+              <p className="text-sm text-purple-700 dark:text-purple-300">
+                Sua relação saudável com o dinheiro está se fortalecendo a cada dia. 
+                Continue nutrindo essa energia próspera com consciência e gratidão!
               </p>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </section>
       </div>
     </div>

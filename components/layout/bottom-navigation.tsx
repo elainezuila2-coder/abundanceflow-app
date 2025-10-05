@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { Home, Timer, CheckSquare, TrendingUp, Settings } from "lucide-react";
+import { Home, Wallet, PlusCircle, TrendingUp, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BottomNavigation = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Productivity app navigation
+  // Planner financeiro navigation
   const navItems = [
     {
       label: "Início",
@@ -17,16 +17,16 @@ const BottomNavigation = () => {
       active: pathname.includes("/home"),
     },
     {
-      label: "Pomodoro",
-      icon: Timer,
-      path: "/pomodoro",
-      active: pathname.includes("/pomodoro"),
+      label: "Renda",
+      icon: PlusCircle,
+      path: "/renda",
+      active: pathname.includes("/renda"),
     },
     {
-      label: "Tarefas",
-      icon: CheckSquare,
-      path: "/tasks",
-      active: pathname.includes("/tasks"),
+      label: "Baldes",
+      icon: Wallet,
+      path: "/baldes",
+      active: pathname.includes("/baldes"),
     },
     {
       label: "Progresso",
