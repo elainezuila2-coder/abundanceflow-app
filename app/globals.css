@@ -45,71 +45,75 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.601 0.24 265.755);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.601 0.24 265.755);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.601 0.24 265.755);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.601 0.24 265.755);
+  /* Cores da Abundância - Tema Claro */
+  --background: oklch(0.98 0.02 85); /* Branco dourado suave */
+  --foreground: oklch(0.2 0.05 40); /* Marrom terroso escuro */
+  --card: oklch(0.99 0.01 85); /* Dourado muito claro */
+  --card-foreground: oklch(0.2 0.05 40);
+  --popover: oklch(0.99 0.01 85);
+  --popover-foreground: oklch(0.2 0.05 40);
+  --primary: oklch(0.65 0.15 285); /* Violeta abundância */
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.85 0.08 120); /* Verde esmeralda suave */
+  --secondary-foreground: oklch(0.2 0.05 40);
+  --muted: oklch(0.92 0.03 85); /* Dourado bem suave */
+  --muted-foreground: oklch(0.5 0.03 40);
+  --accent: oklch(0.75 0.12 45); /* Âmbar/dourado */
+  --accent-foreground: oklch(0.98 0.01 85);
+  --destructive: oklch(0.6 0.2 25);
+  --border: oklch(0.88 0.03 85);
+  --input: oklch(0.95 0.02 85);
+  --ring: oklch(0.65 0.15 285);
+  /* Cores dos Cards - Baldes da Prosperidade */
+  --chart-1: oklch(0.7 0.15 45); /* Dourado - Essenciais */
+  --chart-2: oklch(0.65 0.18 160); /* Verde esmeralda - Abundância */
+  --chart-3: oklch(0.68 0.12 285); /* Violeta - Prazeres */
+  --chart-4: oklch(0.6 0.1 70); /* Verde terroso */
+  --chart-5: oklch(0.75 0.08 30); /* Marrom dourado */
+  --sidebar: oklch(0.96 0.02 85);
+  --sidebar-foreground: oklch(0.2 0.05 40);
+  --sidebar-primary: oklch(0.65 0.15 285);
+  --sidebar-primary-foreground: oklch(0.98 0.01 85);
+  --sidebar-accent: oklch(0.92 0.03 85);
+  --sidebar-accent-foreground: oklch(0.2 0.05 40);
+  --sidebar-border: oklch(0.88 0.03 85);
+  --sidebar-ring: oklch(0.65 0.15 285);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.696 0.17 265.755);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.696 0.17 265.755);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.696 0.17 265.755);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.696 0.17 265.755);
+  /* Cores da Abundância - Tema Escuro */
+  --background: oklch(0.12 0.02 40); /* Marrom terroso escuro */
+  --foreground: oklch(0.9 0.05 85); /* Dourado claro */
+  --card: oklch(0.18 0.03 40); /* Marrom terroso médio */
+  --card-foreground: oklch(0.9 0.05 85);
+  --popover: oklch(0.18 0.03 40);
+  --popover-foreground: oklch(0.9 0.05 85);
+  --primary: oklch(0.75 0.12 285); /* Violeta mais claro */
+  --primary-foreground: oklch(0.12 0.02 40);
+  --secondary: oklch(0.45 0.15 160); /* Verde esmeralda escuro */
+  --secondary-foreground: oklch(0.9 0.05 85);
+  --muted: oklch(0.25 0.03 40); /* Marrom terroso */
+  --muted-foreground: oklch(0.7 0.03 85);
+  --accent: oklch(0.8 0.15 45); /* Dourado brilhante */
+  --accent-foreground: oklch(0.12 0.02 40);
+  --destructive: oklch(0.7 0.2 25);
+  --border: oklch(0.25 0.03 40);
+  --input: oklch(0.22 0.03 40);
+  --ring: oklch(0.75 0.12 285);
+  /* Cores dos Cards - Baldes da Prosperidade (Dark) */
+  --chart-1: oklch(0.8 0.18 45); /* Dourado brilhante - Essenciais */
+  --chart-2: oklch(0.7 0.2 160); /* Verde esmeralda vibrante - Abundância */
+  --chart-3: oklch(0.78 0.15 285); /* Violeta claro - Prazeres */
+  --chart-4: oklch(0.65 0.12 120); /* Verde abundância */
+  --chart-5: oklch(0.75 0.1 30); /* Âmbar terroso */
+  --sidebar: oklch(0.18 0.03 40);
+  --sidebar-foreground: oklch(0.9 0.05 85);
+  --sidebar-primary: oklch(0.75 0.12 285);
+  --sidebar-primary-foreground: oklch(0.12 0.02 40);
+  --sidebar-accent: oklch(0.25 0.03 40);
+  --sidebar-accent-foreground: oklch(0.9 0.05 85);
+  --sidebar-border: oklch(0.25 0.03 40);
+  --sidebar-ring: oklch(0.75 0.12 285);
 }
 
 @layer base {
