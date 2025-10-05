@@ -117,11 +117,15 @@ export default function RendaPage() {
 
         {/* Motivação */}
         <div className="text-center p-4 rounded-lg bg-gradient-to-r from-violet-50 to-purple-100 dark:from-violet-900/20 dark:to-purple-900/20">
-          <p className="text-sm text-violet-700 dark:text-violet-300 italic">
-            "A abundância não é algo que adquirimos. É algo que sintonizamos." 
-          </p>
-          <p className="text-xs text-violet-600 dark:text-violet-400 mt-1">
-            - Wayne Dyer
+          <p className="text-sm text-purple-600 dark:text-purple-300 mb-6 px-4">
+            Como funciona o método 50/30/20 com linguagem LoA:
+            <br />• 50% para Essenciais (habitação, alimentação básica)
+            <br />• 30% para Prazeres (lazer, desejos, hobbies) 
+            <br />• 20% para Abundância (investimentos, poupança, dívidas)
+            <br /><br />
+            Exemplo: Se você ganha R$ 3.000, serão R$ 1.500 para essenciais, R$ 900 para prazeres e R$ 600 para abundância.
+            <br /><br />
+            &ldquo;Não é sobre o quanto você ganha, mas como você distribui sua energia financeira.&rdquo; ✨
           </p>
         </div>
       </div>
