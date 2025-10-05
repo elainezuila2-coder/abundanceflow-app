@@ -9,8 +9,8 @@ import { I18nProvider } from "@/components/i18n-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Focus Flow - Produtividade para Empreendedores Digitais",
-  description: "Aplicativo de produtividade com Pomodoro, gestão de tarefas e análise de progresso",
+  title: 'Fluxo de Abundância',
+  description: 'Planner de dinheiro com linguagem LoA-pé-no-chão'
 };
 
 export default function RootLayout({

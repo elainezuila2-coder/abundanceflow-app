@@ -142,10 +142,7 @@ const Home: React.FC = () => {
         <div className="max-w-md mx-auto">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-xl font-bold">
-                {getGreeting()}
-                {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}!
-              </h1>
+              <h1 className="text-2xl font-bold text-white mb-2">Fluxo de Abundância</h1>
               <p className="text-emerald-100 text-sm">
                 Sua jornada de abundância consciente
               </p>

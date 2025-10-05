@@ -79,9 +79,7 @@ const RendaPage: React.FC = () => {
       {/* Header */}
       <div className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-6">
         <div className="max-w-md mx-auto">
-          <h1 className="text-xl font-bold mb-2">
-            💰 Cadastrar Renda
-          </h1>
+          <h1 className="text-2xl font-bold text-white mb-6">Fluxo de Abundância</h1>
           <p className="text-emerald-100 text-sm">
             Informe suas fontes de renda para começar sua jornada de abundância
           </p>
