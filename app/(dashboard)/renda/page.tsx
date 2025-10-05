@@ -27,7 +27,8 @@ export default function RendaPage() {
       createdAt: new Date().toISOString()
     }))
 
-    router.push('/home')
+    // Redireciona para a página principal onde os dados serão exibidos
+    router.push('/')
   }
 
   return (

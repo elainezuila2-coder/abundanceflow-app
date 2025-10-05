@@ -49,16 +49,16 @@ export default function HomePage() {
 
   // Carregar dados salvos
   useEffect(() => {
-    const savedTotalIncome = localStorage.getItem('totalIncome')
-    if (savedTotalIncome) {
-      const total = parseFloat(savedTotalIncome)
-      setTotalIncome(total)
+    const savedData = localStorage.getItem('rendaData')
+    if (savedData) {
+      const data = JSON.parse(savedData)
+      setTotalIncome(data.rendaTotal)
       
-      // Calcular baldes automaticamente
+      // Usar os baldes já calculados na página de renda
       setBuckets({
-        essentials: total * 0.5,
-        desires: total * 0.3,
-        abundance: total * 0.2
+        essentials: data.essenciais,
+        desires: data.prazeres, 
+        abundance: data.abundancia
       })
     }
   }, [])
