@@ -13,8 +13,8 @@ const BottomNavigation = () => {
     {
       label: "Início",
       icon: Home,
-      path: "/home",
-      active: pathname.includes("/home"),
+      path: "/",
+      active: pathname === "/",
     },
     {
       label: "Renda",
