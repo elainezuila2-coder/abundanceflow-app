@@ -1,136 +1,130 @@
-"use client";
+'use client'
 
-/*
- * 💰 CADASTRO DE RENDA: Página de entrada de valores
- *
- * Permite ao usuário cadastrar renda fixa e variável,
- * com cálculo automático da divisão 50/30/20
- */
-
-import React, { useState } from "react";
-import {
-  DollarSign,
-  Sparkles,
-  Save,
-  Calculator,
-  ArrowRight,
-  Home,
-  TrendingUp,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useRouter } from "next/navigation";
+import { useState } from 'react'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { useRouter } from 'next/navigation'
+import { DollarSign, TrendingUp, Sparkles } from 'lucide-react'
 
 export default function RendaPage() {
-  const [fixedIncome, setFixedIncome] = useState("")
-  const [variableIncome, setVariableIncome] = useState("")
+  const [rendaFixa, setRendaFixa] = useState('')
+  const [rendaVariavel, setRendaVariavel] = useState('')
   const router = useRouter()
 
-  const totalIncome = (parseFloat(fixedIncome) || 0) + (parseFloat(variableIncome) || 0)
+  const handleSalvar = () => {
+    const rendaTotal = parseFloat(rendaFixa || '0') + parseFloat(rendaVariavel || '0')
+    
+    // Salva no localStorage
+    localStorage.setItem('rendaData', JSON.stringify({
+      rendaFixa: parseFloat(rendaFixa || '0'),
+      rendaVariavel: parseFloat(rendaVariavel || '0'),
+      rendaTotal,
+      essenciais: rendaTotal * 0.5,
+      prazeres: rendaTotal * 0.3,
+      abundancia: rendaTotal * 0.2,
+      createdAt: new Date().toISOString()
+    }))
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    }).format(value)
-  }
-
-  const handleSave = () => {
-    if (totalIncome > 0) {
-      // Salvar no localStorage por enquanto
-      localStorage.setItem('totalIncome', totalIncome.toString())
-      localStorage.setItem('fixedIncome', fixedIncome)
-      localStorage.setItem('variableIncome', variableIncome)
-      
-      // Redirecionar para home
-      router.push('/home')
-    }
+    router.push('/home')
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-purple-50 to-emerald-50 dark:from-amber-950/20 dark:via-purple-950/20 dark:to-emerald-950/20 p-4">
-      <div className="max-w-md mx-auto pt-8">
+    <div className="container mx-auto px-4 py-6">
+      <div className="max-w-md mx-auto space-y-6">
+        
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-violet-600 dark:from-purple-400 dark:to-violet-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <DollarSign className="w-8 h-8 text-white" />
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-amber-100 to-yellow-200 dark:from-amber-900 dark:to-yellow-800">
+            <DollarSign className="w-8 h-8 text-amber-600 dark:text-amber-300" />
           </div>
-          <h1 className="text-2xl font-bold text-purple-800 dark:text-purple-200 mb-2">
-            Cadastre sua Renda
+          <h1 className="text-2xl font-bold text-stone-800 dark:text-stone-200">
+            Manifestando Abundância
           </h1>
-          <p className="text-purple-600 dark:text-purple-300 text-sm">
-            Vamos alinhar sua energia financeira com o fluxo de abundância
+          <p className="text-stone-600 dark:text-stone-400">
+            Configure sua energia financeira mensal
           </p>
         </div>
 
         {/* Formulário */}
-        <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-2xl p-6 border border-purple-200 dark:border-purple-700/50 shadow-lg">
-          <div className="space-y-6">
+        <Card className="shadow-lg border-0 bg-gradient-to-br from-white to-amber-50 dark:from-stone-800 dark:to-stone-900">
+          <CardHeader className="pb-4">
+            <CardTitle className="flex items-center gap-2 text-stone-800 dark:text-stone-200">
+              <TrendingUp className="w-5 h-5 text-green-600" />
+              Fluxo de Entrada
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            
             {/* Renda Fixa */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-amber-800 dark:text-amber-200 flex items-center gap-2">
-                <Home className="w-4 h-4" />
-                Renda Fixa (Salário, Aposentadoria)
-              </label>
-              <input
+              <Label className="text-stone-700 dark:text-stone-300 font-medium">
+                💼 Renda Fixa (Salário, benefícios)
+              </Label>
+              <Input
                 type="number"
-                value={fixedIncome}
-                onChange={(e) => setFixedIncome(e.target.value)}
-                className="w-full p-4 rounded-xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100 placeholder:text-amber-500 dark:placeholder:text-amber-400 focus:border-amber-400 dark:focus:border-amber-500 focus:outline-none transition-colors"
-                placeholder="Ex: 3000"
+                placeholder="R$ 0,00"
+                value={rendaFixa}
+                onChange={(e) => setRendaFixa(e.target.value)}
+                className="text-lg font-semibold border-amber-200 focus:border-amber-400 dark:border-amber-700"
               />
             </div>
 
             {/* Renda Variável */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
-                Renda Variável (Extras, Freelances)
-              </label>
-              <input
+              <Label className="text-stone-700 dark:text-stone-300 font-medium">
+                ✨ Renda Variável (Freelances, vendas)
+              </Label>
+              <Input
                 type="number"
-                value={variableIncome}
-                onChange={(e) => setVariableIncome(e.target.value)}
-                className="w-full p-4 rounded-xl border-2 border-emerald-200 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-100 placeholder:text-emerald-500 dark:placeholder:text-emerald-400 focus:border-emerald-400 dark:focus:border-emerald-500 focus:outline-none transition-colors"
-                placeholder="Ex: 500"
+                placeholder="R$ 0,00"
+                value={rendaVariavel}
+                onChange={(e) => setRendaVariavel(e.target.value)}
+                className="text-lg font-semibold border-purple-200 focus:border-purple-400 dark:border-purple-700"
               />
             </div>
 
-            {/* Total Automático */}
-            {totalIncome > 0 && (
-              <div className="bg-gradient-to-r from-purple-100 to-violet-100 dark:from-purple-900/30 dark:to-violet-900/30 p-4 rounded-xl border border-purple-200 dark:border-purple-700/50">
-                <div className="text-center">
-                  <p className="text-sm text-purple-600 dark:text-purple-300 mb-1">
-                    ✨ Fluxo Total de Abundância
-                  </p>
-                  <p className="text-2xl font-bold text-purple-800 dark:text-purple-200">
-                    {formatCurrency(totalIncome)}
-                  </p>
+            {/* Preview */}
+            {(rendaFixa || rendaVariavel) && (
+              <div className="p-4 rounded-lg bg-gradient-to-r from-green-50 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-700">
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles className="w-4 h-4 text-green-600" />
+                  <span className="text-sm font-medium text-green-700 dark:text-green-300">
+                    Energia Total Mensal
+                  </span>
+                </div>
+                <div className="text-2xl font-bold text-green-800 dark:text-green-200">
+                  {new Intl.NumberFormat('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                  }).format((parseFloat(rendaFixa || '0') + parseFloat(rendaVariavel || '0')))}
                 </div>
               </div>
             )}
 
-            {/* Botão Salvar */}
-            <button
-              onClick={handleSave}
-              disabled={totalIncome === 0}
-              className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 disabled:from-gray-300 disabled:to-gray-400 dark:disabled:from-gray-600 dark:disabled:to-gray-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 disabled:scale-100 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            {/* Botão */}
+            <Button 
+              onClick={handleSalvar}
+              disabled={!rendaFixa && !rendaVariavel}
+              className="w-full bg-gradient-to-r from-amber-500 to-green-600 hover:from-amber-600 hover:to-green-700 text-white font-semibold py-3 text-lg shadow-lg"
             >
-              <Sparkles className="w-5 h-5" />
-              Ativar Fluxo de Abundância
-            </button>
-          </div>
-        </div>
+              <Sparkles className="w-5 h-5 mr-2" />
+              Ativar Abundância
+            </Button>
+          </CardContent>
+        </Card>
 
-        {/* Mensagem Motivacional */}
-        <div className="text-center mt-6 p-4 bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-900/20 dark:to-green-900/20 rounded-xl border border-emerald-200 dark:border-emerald-700/50">
-            <p className="text-emerald-700 dark:text-emerald-300 text-sm italic">
-              &quot;O que você foca cresce. Estamos direcionando sua energia para a prosperidade.&quot; 🌱
-            </p>
-          </div>
+        {/* Motivação */}
+        <div className="text-center p-4 rounded-lg bg-gradient-to-r from-violet-50 to-purple-100 dark:from-violet-900/20 dark:to-purple-900/20">
+          <p className="text-sm text-violet-700 dark:text-violet-300 italic">
+            "A abundância não é algo que adquirimos. É algo que sintonizamos." 
+          </p>
+          <p className="text-xs text-violet-600 dark:text-violet-400 mt-1">
+            - Wayne Dyer
+          </p>
+        </div>
       </div>
     </div>
-  );
+  )
 }

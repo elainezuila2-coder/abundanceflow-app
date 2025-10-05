@@ -92,7 +92,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-purple-50 to-emerald-50 dark:from-amber-950/20 dark:via-purple-950/20 dark:to-emerald-950/20 p-4">
+    <div className="container mx-auto px-4 py-6">
       <div className="max-w-md mx-auto pt-8 pb-20">
         {/* Header */}
         <div className="text-center mb-8">
