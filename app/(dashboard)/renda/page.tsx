@@ -194,8 +194,8 @@ export default function RendaPage() {
 
           {/* Mensagem Motivacional */}
           <div className="text-center p-6 bg-gradient-to-r from-amber-100/30 via-purple-100/30 to-emerald-100/30 dark:from-amber-900/10 dark:via-purple-900/10 dark:to-emerald-900/10 rounded-2xl border border-amber-200/50 dark:border-amber-700/30">
-            <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-              🌟 "A abundância flui quando você tem clareza sobre seus recursos. Cada real tem um propósito em sua jornada de prosperidade."
+            <p className="text-purple-800 font-medium">
+              "Sua energia de abundância está se manifestando através desses cálculos automáticos"
             </p>
           </div>
         </div>
