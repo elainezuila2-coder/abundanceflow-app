@@ -3,245 +3,371 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { TrendingUp, Target, Calendar, Award, Flame, BarChart3, Star } from 'lucide-react';
+import {
+  Trophy,
+  Medal,
+  Crown,
+  Star,
+  Flame,
+  Target,
+  Award,
+  TrendingUp,
+  Users,
+  Sparkles,
+  Shield,
+  Gem,
+  Diamond
+} from 'lucide-react';
 
-interface RendaData {
-  total: number;
-  essenciais: number;
-  prazeres: number;
-  abundancia: number;
+interface UserProgress {
+  nivel: number;
+  pontos: number;
+  pontosProximoNivel: number;
+  streakAtual: number;
+  melhorStreak: number;
+  diasAtivos: number;
+  conquistas: number;
+  ranking: number;
+  energiaProsperidade: number;
 }
 
-interface ProgressData {
-  dia: string;
-  economizado: number;
-  investido: number;
-  gratidao: number;
+interface Conquista {
+  id: string;
+  titulo: string;
+  descricao: string;
+  icone: any;
+  conquistada: boolean;
+  cor: string;
+  pontos: number;
+  categoria: 'financeira' | 'espiritual' | 'habito' | 'social';
+}
+
+interface UsuarioRanking {
+  nome: string;
+  nivel: number;
+  pontos: number;
+  avatar: string;
+  conquistadoHoje: boolean;
+}
+
+interface Afirmacao {
+  id: string;
+  texto: string;
+  tipo: 'prosperidade' | 'gratidao' | 'acao' | 'manifestacao';
+  categoria: string;
+  unlocked: boolean;
 }
 
 export default function ProgressPage() {
-  const [rendaData, setRendaData] = useState<RendaData | null>(null);
+  const [userProgress, setUserProgress] = useState<UserProgress>({
+    nivel: 3,
+    pontos: 1250,
+    pontosProximoNivel: 1500,
+    streakAtual: 7,
+    melhorStreak: 12,
+    diasAtivos: 23,
+    conquistas: 8,
+    ranking: 47,
+    energiaProsperidade: 78
+  });
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedData = localStorage.getItem('rendaData');
-      if (savedData) {
-        setRendaData(JSON.parse(savedData));
-      }
-    }
-  }, []);
+  const [afirmacaoDiaria, setAfirmacaoDiaria] = useState<Afirmacao | null>(null);
+  const [mostrarAfirmacao, setMostrarAfirmacao] = useState(true);
 
-  // Dados simulados de progresso financeiro
-  const progressData: ProgressData[] = [
-    { dia: 'Seg', economizado: 45, investido: 20, gratidao: 3 },
-    { dia: 'Ter', economizado: 67, investido: 35, gratidao: 5 },
-    { dia: 'Qua', economizado: 23, investido: 15, gratidao: 2 },
-    { dia: 'Qui', economizado: 89, investido: 50, gratidao: 7 },
-    { dia: 'Sex', economizado: 34, investido: 25, gratidao: 4 },
-    { dia: 'Sáb', economizado: 78, investido: 40, gratidao: 6 },
-    { dia: 'Dom', economizado: 56, investido: 30, gratidao: 5 },
-  ];
+  // Calcular progresso para próximo nível
+  const progressoNivel = (userProgress.pontos / userProgress.pontosProximoNivel) * 100;
 
-  const formatarMoeda = (valor: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    }).format(valor);
-  };
-
-  const conquistas = [
+  // Sistema de afirmações baseado na regularidade
+  const afirmacoes: Afirmacao[] = [
     {
-      id: 1,
-      titulo: 'Primeira Economia',
-      descricao: 'Guardou seu primeiro R$ 5 de abundância',
-      icone: Star,
-      conquistada: true,
-      cor: 'text-yellow-500',
+      id: '1',
+      texto: 'Eu atraio abundância com naturalidade e alegria em minha vida.',
+      tipo: 'prosperidade',
+      categoria: 'Básica',
+      unlocked: userProgress.streakAtual >= 1
     },
     {
-      id: 2,
-      titulo: 'Mestre da Gratidão',
-      descricao: 'Praticou gratidão financeira por 7 dias',
+      id: '2',
+      texto: 'Cada real que entra em minha vida multiplica-se abundantemente.',
+      tipo: 'prosperidade',
+      categoria: 'Intermediária',
+      unlocked: userProgress.streakAtual >= 3
+    },
+    {
+      id: '3',
+      texto: 'Eu sou grato(a) por cada oportunidade financeira que se manifesta.',
+      tipo: 'gratidao',
+      categoria: 'Intermediária',
+      unlocked: userProgress.streakAtual >= 5
+    },
+    {
+      id: '4',
+      texto: 'Eu tomo decisões financeiras inteligentes que geram prosperidade.',
+      tipo: 'acao',
+      categoria: 'Avançada',
+      unlocked: userProgress.streakAtual >= 7
+    },
+    {
+      id: '5',
+      texto: 'Minha energia de abundância atrai mais prosperidade todos os dias.',
+      tipo: 'manifestacao',
+      categoria: 'Mestre',
+      unlocked: userProgress.streakAtual >= 10
+    },
+    {
+      id: '6',
+      texto: 'Eu celebro cada pequena vitória financeira com gratidão profunda.',
+      tipo: 'gratidao',
+      categoria: 'Mestre',
+      unlocked: userProgress.streakAtual >= 12
+    }
+  ];
+
+  // Conquistas elaboradas
+  const conquistas: Conquista[] = [
+    {
+      id: 'primeira-economia',
+      titulo: 'Primeira Semente',
+      descricao: 'Guardou seu primeiro R$ 5 de abundância',
+      icone: Coins,
+      conquistada: true,
+      cor: 'text-yellow-500',
+      pontos: 50,
+      categoria: 'financeira'
+    },
+    {
+      id: 'streak-7',
+      titulo: 'Manifestador Constante',
+      descricao: '7 dias consecutivos de prática financeira',
       icone: Flame,
       conquistada: true,
       cor: 'text-orange-500',
+      pontos: 150,
+      categoria: 'habito'
     },
     {
-      id: 3,
+      id: 'investidor-sabio',
       titulo: 'Investidor Consciente',
       descricao: 'Aplicou 20% da renda em investimentos',
       icone: Target,
       conquistada: false,
       cor: 'text-green-500',
+      pontos: 200,
+      categoria: 'financeira'
     },
     {
-      id: 4,
-      titulo: 'Manifestador',
-      descricao: 'Atingiu R$ 1.000 em reserva de emergência',
-      icone: Award,
+      id: 'mestre-gratidao',
+      titulo: 'Mestre da Gratidão',
+      descricao: 'Praticou gratidão financeira por 30 dias',
+      icone: Heart,
+      conquistada: false,
+      cor: 'text-pink-500',
+      pontos: 250,
+      categoria: 'espiritual'
+    },
+    {
+      id: 'mentor-prosperidade',
+      titulo: 'Mentor da Prosperidade',
+      descricao: 'Ajudou 5 pessoas em sua jornada financeira',
+      icone: Users,
+      conquistada: false,
+      cor: 'text-blue-500',
+      pontos: 300,
+      categoria: 'social'
+    },
+    {
+      id: 'mestre-manifestacao',
+      titulo: 'Mestre Manifestador',
+      descricao: 'Atingiu R$ 10.000 em reserva de emergência',
+      icone: Crown,
       conquistada: false,
       cor: 'text-purple-500',
-    },
+      pontos: 500,
+      categoria: 'financeira'
+    }
   ];
 
-  const maxEconomizado = Math.max(...progressData.map(d => d.economizado));
-  const maxInvestido = Math.max(...progressData.map(d => d.investido));
+  // Ranking competitivo (simulado)
+  const rankingUsuarios: UsuarioRanking[] = [
+    { nome: 'Você', nivel: userProgress.nivel, pontos: userProgress.pontos, avatar: '👤', conquistadoHoje: true },
+    { nome: 'Ana Silva', nivel: 5, pontos: 2100, avatar: '👩', conquistadoHoje: false },
+    { nome: 'Carlos Santos', nivel: 4, pontos: 1850, avatar: '👨', conquistadoHoje: true },
+    { nome: 'Marina Costa', nivel: 3, pontos: 1420, avatar: '👩‍💼', conquistadoHoje: false },
+    { nome: 'Roberto Lima', nivel: 4, pontos: 1680, avatar: '👨‍💻', conquistadoHoje: true },
+  ];
 
-  if (!rendaData) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4">
-        <div className="max-w-md mx-auto pt-8">
-          <div className="text-center">
-            <div className="text-6xl mb-4">📊</div>
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">
-              Progresso da Abundância
-            </h1>
-            <p className="text-gray-600 mb-6">
-              Você ainda não cadastrou sua renda para acompanhar seu progresso financeiro.
-            </p>
-            <a
-              href="/renda"
-              className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-violet-600 text-white rounded-lg font-medium hover:from-purple-600 hover:to-violet-700 transition-all duration-200"
-            >
-              Cadastrar Renda
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Selecionar afirmação baseada no streak
+  useEffect(() => {
+    const afirmacoesDisponiveis = afirmacoes.filter(a => a.unlocked);
+    if (afirmacoesDisponiveis.length > 0) {
+      const hoje = new Date().getDate();
+      const index = hoje % afirmacoesDisponiveis.length;
+      setAfirmacaoDiaria(afirmacoesDisponiveis[index]);
+    }
+  }, [userProgress.streakAtual]);
 
-  const progressoReserva = (rendaData.abundancia * 0.6); // Simulação de reserva acumulada
-  const metaReserva = rendaData.total * 6; // Meta de 6 meses de renda
+  const getNivelIcon = (nivel: number) => {
+    if (nivel >= 10) return Crown;
+    if (nivel >= 7) return Diamond;
+    if (nivel >= 5) return Gem;
+    if (nivel >= 3) return Star;
+    return Shield;
+  };
+
+  const getNivelColor = (nivel: number) => {
+    if (nivel >= 10) return 'from-purple-500 to-pink-500';
+    if (nivel >= 7) return 'from-blue-500 to-cyan-500';
+    if (nivel >= 5) return 'from-emerald-500 to-green-500';
+    if (nivel >= 3) return 'from-amber-500 to-orange-500';
+    return 'from-gray-500 to-slate-500';
+  };
+
+  const NivelIcon = getNivelIcon(userProgress.nivel);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4">
-      <div className="max-w-md mx-auto pt-8 pb-24">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="text-6xl mb-4">📈</div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
-            Progresso da Abundância
+      <div className="max-w-md mx-auto pt-8 pb-24 space-y-6">
+
+        {/* Afirmação Diária */}
+        {mostrarAfirmacao && afirmacaoDiaria && (
+          <Card className="bg-gradient-to-r from-violet-50 to-purple-50 border-violet-200 relative">
+            <CardContent className="pt-6 pb-4">
+              <button
+                onClick={() => setMostrarAfirmacao(false)}
+                className="absolute top-2 right-2 text-violet-400 hover:text-violet-600"
+              >
+                ✕
+              </button>
+              <div className="text-center">
+                <div className="text-2xl mb-3">✨</div>
+                <h3 className="font-semibold text-violet-900 mb-2">
+                  Afirmação do Dia
+                </h3>
+                <p className="text-violet-800 font-medium mb-2">
+                  "{afirmacaoDiaria.texto}"
+                </p>
+                <Badge variant="secondary" className="bg-violet-100 text-violet-700">
+                  {afirmacaoDiaria.categoria}
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Header com Nível */}
+        <div className="text-center">
+          <div className={`inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-r ${getNivelColor(userProgress.nivel)} text-white mb-4 shadow-lg`}>
+            <NivelIcon className="w-10 h-10" />
+          </div>
+          <h1 className="text-2xl font-bold text-gray-800 mb-1">
+            Nível {userProgress.nivel}
           </h1>
-          <p className="text-gray-600">
-            Sua jornada de manifestação financeira em números
+          <p className="text-gray-600 mb-4">
+            Mestre Manifestador
           </p>
+
+          {/* Barra de Progresso do Nível */}
+          <div className="mb-4">
+            <div className="flex justify-between text-sm text-gray-600 mb-1">
+              <span>{userProgress.pontos} pontos</span>
+              <span>{userProgress.pontosProximoNivel} pontos</span>
+            </div>
+            <div className="bg-gray-200 rounded-full h-3">
+              <div
+                className={`bg-gradient-to-r ${getNivelColor(userProgress.nivel)} h-3 rounded-full transition-all duration-500`}
+                style={{ width: `${progressoNivel}%` }}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">
+              {userProgress.pontosProximoNivel - userProgress.pontos} pontos para o próximo nível
+            </p>
+          </div>
         </div>
 
-        {/* Reserva de Emergência */}
-        <Card className="mb-6 bg-gradient-to-r from-emerald-50 to-green-100 border-emerald-300">
+        {/* Estatísticas Principais */}
+        <div className="grid grid-cols-2 gap-4">
+          <Card className="bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
+            <CardContent className="pt-4 pb-4">
+              <div className="text-center">
+                <Flame className="w-6 h-6 text-orange-500 mx-auto mb-1" />
+                <div className="text-xl font-bold text-amber-900">
+                  {userProgress.streakAtual}
+                </div>
+                <p className="text-xs text-amber-700">
+                  Dias consecutivos
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-r from-emerald-50 to-green-50 border-emerald-200">
+            <CardContent className="pt-4 pb-4">
+              <div className="text-center">
+                <Zap className="w-6 h-6 text-emerald-500 mx-auto mb-1" />
+                <div className="text-xl font-bold text-emerald-900">
+                  {userProgress.energiaProsperidade}%
+                </div>
+                <p className="text-xs text-emerald-700">
+                  Energia de abundância
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Ranking Comunitário */}
+        <Card className="bg-white border-gray-200">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center text-lg">
-              <Target className="w-5 h-5 text-emerald-600 mr-2" />
-              Reserva de Emergência
+              <Trophy className="w-5 h-5 text-yellow-500 mr-2" />
+              Ranking da Comunidade
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-emerald-900 mb-2">
-                {formatarMoeda(progressoReserva)}
-              </div>
-              <div className="bg-gray-200 rounded-full h-3 mb-2">
+            <div className="space-y-3">
+              {rankingUsuarios.map((usuario, index) => (
                 <div
-                  className="bg-gradient-to-r from-emerald-400 to-green-500 h-3 rounded-full transition-all duration-500"
-                  style={{ width: `${Math.min((progressoReserva / metaReserva) * 100, 100)}%` }}
-                />
-              </div>
-              <p className="text-sm text-emerald-700">
-                Meta: {formatarMoeda(metaReserva)} (6 meses de renda)
+                  key={index}
+                  className={`flex items-center gap-3 p-3 rounded-lg ${
+                    usuario.nome === 'Você' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border border-yellow-200' : 'bg-gray-50'
+                  }`}
+                >
+                  <div className={`text-lg font-bold w-6 ${
+                    index === 0 ? 'text-yellow-500' :
+                    index === 1 ? 'text-gray-400' :
+                    index === 2 ? 'text-amber-600' : 'text-gray-500'
+                  }`}>
+                    {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
+                  </div>
+                  <div className="text-xl">{usuario.avatar}</div>
+                  <div className="flex-1">
+                    <p className={`font-medium ${usuario.nome === 'Você' ? 'text-yellow-900' : 'text-gray-900'}`}>
+                      {usuario.nome}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Nível {usuario.nivel} • {usuario.pontos} pontos
+                    </p>
+                  </div>
+                  {usuario.conquistadoHoje && (
+                    <div className="text-green-500">
+                      <Sparkles className="w-4 h-4" />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 pt-3 border-t border-gray-200">
+              <p className="text-center text-sm text-gray-600">
+                Você está na posição #{userProgress.ranking} de 1.247 manifestadores
               </p>
             </div>
           </CardContent>
         </Card>
 
-        {/* Estatísticas da Semana */}
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <Card className="bg-gradient-to-r from-amber-50 to-amber-100 border-amber-300">
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-amber-900">
-                  R$ 392
-                </div>
-                <p className="text-sm text-amber-700">
-                  Economizado esta semana
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-r from-purple-50 to-violet-100 border-purple-300">
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-purple-900">
-                  32
-                </div>
-                <p className="text-sm text-purple-700">
-                  Momentos de gratidão
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Gráfico de Progresso Semanal */}
-        <Card className="mb-6 bg-white border-gray-200">
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center text-lg">
-              <BarChart3 className="w-5 h-5 text-gray-600 mr-2" />
-              Atividades da Semana
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="space-y-3">
-              {progressData.map((dia, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-8 text-xs font-medium text-gray-600">
-                    {dia.dia}
-                  </div>
-                  <div className="flex-1 space-y-1">
-                    {/* Barra de Economia */}
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 bg-amber-100 rounded h-3 overflow-hidden">
-                        <div
-                          className="bg-amber-500 h-full transition-all"
-                          style={{ width: `${(dia.economizado / maxEconomizado) * 100}%` }}
-                        />
-                      </div>
-                      <span className="text-xs text-amber-600 w-8">
-                        R$ {dia.economizado}
-                      </span>
-                    </div>
-                    {/* Barra de Investimento */}
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 bg-emerald-100 rounded h-3 overflow-hidden">
-                        <div
-                          className="bg-emerald-500 h-full transition-all"
-                          style={{ width: `${(dia.investido / maxInvestido) * 100}%` }}
-                        />
-                      </div>
-                      <span className="text-xs text-emerald-600 w-8">
-                        R$ {dia.investido}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm font-bold text-purple-600">
-                      {dia.gratidao}
-                    </div>
-                    <div className="text-xs text-purple-500">
-                      ❤️
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Conquistas */}
-        <div className="mb-6">
+        {/* Conquistas por Categoria */}
+        <div>
           <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-            <Award className="w-6 h-6 text-yellow-500 mr-2" />
+            <Award className="w-6 h-6 text-purple-500 mr-2" />
             Conquistas de Abundância
           </h2>
 
@@ -251,14 +377,14 @@ export default function ProgressPage() {
                 key={conquista.id}
                 className={`${
                   conquista.conquistada
-                    ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200'
+                    ? `bg-gradient-to-r from-${conquista.cor.replace('text-', '')}-50 to-${conquista.cor.replace('text-', '')}-100 border-${conquista.cor.replace('text-', '')}-200`
                     : 'bg-gray-50 border-gray-200'
                 }`}
               >
                 <CardContent className="p-4">
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-full ${
-                      conquista.conquistada ? 'bg-yellow-100' : 'bg-gray-100'
+                      conquista.conquistada ? `bg-${conquista.cor.replace('text-', '')}-100` : 'bg-gray-100'
                     }`}>
                       <conquista.icone className={`w-5 h-5 ${
                         conquista.conquistada ? conquista.cor : 'text-gray-400'
@@ -275,10 +401,18 @@ export default function ProgressPage() {
                       }`}>
                         {conquista.descricao}
                       </p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <Badge variant="outline" className="text-xs">
+                          +{conquista.pontos} pontos
+                        </Badge>
+                        <Badge variant="secondary" className="text-xs">
+                          {conquista.categoria}
+                        </Badge>
+                      </div>
                     </div>
                     {conquista.conquistada && (
                       <div className="text-yellow-500">
-                        <Star className="w-5 h-5 fill-current" />
+                        <Medal className="w-5 h-5 fill-current" />
                       </div>
                     )}
                   </div>
@@ -288,20 +422,47 @@ export default function ProgressPage() {
           </div>
         </div>
 
-        {/* Mensagem Motivacional */}
+        {/* Próximas Conquistas */}
+        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center text-lg">
+              <Target className="w-5 h-5 text-blue-500 mr-2" />
+              Próximas Conquistas
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0">
+            <div className="space-y-3">
+              {conquistas.filter(c => !c.conquistada).slice(0, 3).map((conquista) => (
+                <div key={conquista.id} className="flex items-center gap-3 p-3 bg-white rounded-lg border">
+                  <div className="p-2 rounded-full bg-gray-100">
+                    <conquista.icone className={`w-4 h-4 ${conquista.cor}`} />
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-medium text-gray-900">{conquista.titulo}</p>
+                    <p className="text-sm text-gray-600">{conquista.descricao}</p>
+                  </div>
+                  <Badge variant="outline">+{conquista.pontos}</Badge>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Mensagem de Encorajamento */}
         <Card className="bg-gradient-to-r from-violet-50 to-purple-50 border-violet-200">
           <CardContent className="pt-6">
             <div className="text-center">
               <div className="text-3xl mb-2">🌟</div>
-              <p className="text-emerald-800 font-medium">
-                "Cada pequeno passo de gratidão multiplica sua energia de abundância"
+              <p className="text-violet-800 font-medium mb-2">
+                &quot;Cada nível conquistado é uma manifestação de sua abundância interior&quot;
               </p>
-              <p className="text-sm text-violet-600 mt-2">
-                Continue nutrindo sua relação com o dinheiro! 💰✨
+              <p className="text-sm text-violet-600">
+                Continue sua jornada de prosperidade consciente! 💰✨
               </p>
             </div>
           </CardContent>
         </Card>
+
       </div>
     </div>
   );

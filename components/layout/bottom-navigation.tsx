@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { Home, Wallet, PlusCircle, TrendingUp, Settings } from "lucide-react";
+import { Home, Wallet, PlusCircle, TrendingUp, Gift } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BottomNavigation = () => {
@@ -35,10 +35,10 @@ const BottomNavigation = () => {
       active: pathname.includes("/progress"),
     },
     {
-      label: "Ajustes",
-      icon: Settings,
-      path: "/settings",
-      active: pathname.includes("/settings"),
+      label: "Bônus",
+      icon: Gift,
+      path: "/bonus",
+      active: pathname.includes("/bonus"),
     },
   ];
 
