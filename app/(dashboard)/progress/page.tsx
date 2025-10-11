@@ -16,7 +16,10 @@ import {
   Sparkles,
   Shield,
   Gem,
-  Diamond
+  Diamond,
+  Coins,
+  Heart,
+  Zap
 } from 'lucide-react';
 
 interface UserProgress {
@@ -377,14 +380,24 @@ export default function ProgressPage() {
                 key={conquista.id}
                 className={`${
                   conquista.conquistada
-                    ? `bg-gradient-to-r from-${conquista.cor.replace('text-', '')}-50 to-${conquista.cor.replace('text-', '')}-100 border-${conquista.cor.replace('text-', '')}-200`
+                    ? conquista.categoria === 'financeira' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200'
+                    : conquista.categoria === 'espiritual' ? 'bg-gradient-to-r from-pink-50 to-rose-50 border-pink-200'
+                    : conquista.categoria === 'habito' ? 'bg-gradient-to-r from-orange-50 to-red-50 border-orange-200'
+                    : conquista.categoria === 'social' ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200'
+                    : 'bg-gradient-to-r from-gray-50 to-slate-50 border-gray-200'
                     : 'bg-gray-50 border-gray-200'
                 }`}
               >
                 <CardContent className="p-4">
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-full ${
-                      conquista.conquistada ? `bg-${conquista.cor.replace('text-', '')}-100` : 'bg-gray-100'
+                      conquista.conquistada
+                        ? conquista.categoria === 'financeira' ? 'bg-yellow-100'
+                        : conquista.categoria === 'espiritual' ? 'bg-pink-100'
+                        : conquista.categoria === 'habito' ? 'bg-orange-100'
+                        : conquista.categoria === 'social' ? 'bg-blue-100'
+                        : 'bg-gray-100'
+                        : 'bg-gray-100'
                     }`}>
                       <conquista.icone className={`w-5 h-5 ${
                         conquista.conquistada ? conquista.cor : 'text-gray-400'
