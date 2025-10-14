@@ -8,7 +8,7 @@ const BottomNavigation = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Abundance Flow navigation
+  // Planner financeiro navigation
   const navItems = [
     {
       label: "Home",

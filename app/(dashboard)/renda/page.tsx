@@ -10,15 +10,15 @@ export default function RendaPage() {
   const router = useRouter()
 
   const formatCurrency = (value: string) => {
-    // Remove tudo que não é número
+    // Remove everything that's not a number
     const numbers = value.replace(/\D/g, "")
     
-    // Converte para número e formata
+    // Convert to number and format
     const numberValue = parseFloat(numbers) / 100
     
-    return new Intl.NumberFormat("pt-BR", {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "BRL"
+      currency: "USD"
     }).format(numberValue)
   }
 
@@ -93,34 +93,34 @@ export default function RendaPage() {
           {/* Renda Fixa */}
           <div className="bg-gradient-to-br from-amber-100/50 to-yellow-100/50 dark:from-amber-900/20 dark:to-yellow-900/20 p-6 rounded-2xl border border-amber-200 dark:border-amber-700/50">
             <label className="block text-amber-800 dark:text-amber-200 font-semibold mb-3">
-              💰 Renda Fixa (Salário, Aposentadoria, etc.)
+              💰 Fixed Income (Salary, Pension, etc.)
             </label>
             <input
               type="text"
               value={rendaFixa}
               onChange={handleRendaFixaChange}
-              placeholder="R$ 0,00"
+              placeholder="$0.00"
               className="w-full px-4 py-3 text-lg font-semibold text-amber-900 dark:text-amber-100 bg-white/50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 placeholder-amber-400 dark:placeholder-amber-500"
             />
             <p className="text-xs text-amber-600 dark:text-amber-400 mt-2">
-              Digite o valor da sua renda mensal garantida
+              Enter your guaranteed monthly income amount
             </p>
           </div>
 
           {/* Renda Variável */}
           <div className="bg-gradient-to-br from-purple-100/50 to-violet-100/50 dark:from-purple-900/20 dark:to-violet-900/20 p-6 rounded-2xl border border-purple-200 dark:border-purple-700/50">
             <label className="block text-purple-800 dark:text-purple-200 font-semibold mb-3">
-              ✨ Renda Variável (Freelances, Comissões, etc.)
+              ✨ Variable Income (Freelances, Commissions, etc.)
             </label>
             <input
               type="text"
               value={rendaVariavel}
               onChange={handleRendaVariavelChange}
-              placeholder="R$ 0,00"
+              placeholder="$0.00"
               className="w-full px-4 py-3 text-lg font-semibold text-purple-900 dark:text-purple-100 bg-white/50 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400 placeholder-purple-400 dark:placeholder-purple-500"
             />
             <p className="text-xs text-purple-600 dark:text-purple-400 mt-2">
-              Média mensal das suas receitas extras (opcional)
+              Average monthly amount from your extra income (optional)
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export default function RendaPage() {
             <div className="bg-gradient-to-br from-emerald-100/50 to-green-100/50 dark:from-emerald-900/20 dark:to-green-900/20 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-700/50">
               <h3 className="text-emerald-800 dark:text-emerald-200 font-bold mb-4 flex items-center gap-2">
                 <Sparkles className="w-5 h-5" />
-                Prévia dos Baldes da Prosperidade
+                Preview of Prosperity Buckets
               </h3>
               
               {(() => {
@@ -141,33 +141,33 @@ export default function RendaPage() {
                 return (
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div>
-                      <div className="text-xs font-medium text-amber-700 dark:text-amber-300">Essenciais</div>
+                      <div className="text-xs font-medium text-amber-700 dark:text-amber-300">Essentials</div>
                       <div className="text-sm font-bold text-amber-900 dark:text-amber-100">
-                        {new Intl.NumberFormat("pt-BR", {
+                        {new Intl.NumberFormat("en-US", {
                           style: "currency",
-                          currency: "BRL"
+                          currency: "USD"
                         }).format(essenciais)}
                       </div>
                       <div className="text-xs text-amber-600 dark:text-amber-400">50%</div>
                     </div>
                     
                     <div>
-                      <div className="text-xs font-medium text-purple-700 dark:text-purple-300">Prazeres</div>
+                      <div className="text-xs font-medium text-purple-700 dark:text-purple-300">Pleasures</div>
                       <div className="text-sm font-bold text-purple-900 dark:text-purple-100">
-                        {new Intl.NumberFormat("pt-BR", {
+                        {new Intl.NumberFormat("en-US", {
                           style: "currency",
-                          currency: "BRL"
+                          currency: "USD"
                         }).format(prazeres)}
                       </div>
                       <div className="text-xs text-purple-600 dark:text-purple-400">30%</div>
                     </div>
                     
                     <div>
-                      <div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">Abundância</div>
+                      <div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">Abundance</div>
                       <div className="text-sm font-bold text-emerald-900 dark:text-emerald-100">
-                        {new Intl.NumberFormat("pt-BR", {
+                        {new Intl.NumberFormat("en-US", {
                           style: "currency",
-                          currency: "BRL"
+                          currency: "USD"
                         }).format(abundancia)}
                       </div>
                       <div className="text-xs text-emerald-600 dark:text-emerald-400">20%</div>
@@ -189,13 +189,13 @@ export default function RendaPage() {
             } flex items-center justify-center gap-3`}
           >
             <Sparkles className={`w-6 h-6 ${isValid ? "text-white" : "text-gray-500 dark:text-gray-400"}`} />
-            {isValid ? "✨ Ativar Abundância ✨" : "Preencha pelo menos uma renda"}
+            {isValid ? "✨ Activate Abundance ✨" : "Enter at least one income"}
           </button>
 
           {/* Mensagem Motivacional */}
           <div className="text-center p-6 bg-gradient-to-r from-amber-100/30 via-purple-100/30 to-emerald-100/30 dark:from-amber-900/10 dark:via-purple-900/10 dark:to-emerald-900/10 rounded-2xl border border-amber-200/50 dark:border-amber-700/30">
             <p className="text-purple-800 font-medium">
-              "Sua energia de abundância está se manifestando através desses cálculos automáticos"
+              "Your abundance energy is manifesting through these automatic calculations"
             </p>
           </div>
         </div>

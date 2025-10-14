@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="flex items-center justify-center">
             <img 
               src="/logo.svg" 
-              alt="Fluxo de Abundância" 
+              alt="Abundance Flow" 
               className="h-10 w-auto"
             />
           </div>
