@@ -23,16 +23,16 @@ export default function HomePage() {
   
   const router = useRouter()
   
-  // Micro-ações LoA
+  // LoA Micro-actions
   const microActions = [
-    "Guardar R$ 5 em uma moedinha de prosperidade",
-    "Anotar 3 coisas pelas quais sou grato financeiramente",
-    "Pedir um desconto em alguma compra hoje",
-    "Visualizar sua conta bancária crescendo por 2 minutos",
-    "Organizar uma gaveta ou espaço como ritual de abundância",
-    "Doar R$ 1 para alguém que precisa",
-    "Anotar uma ideia para ganhar renda extra",
-    "Calcular quanto você economizou essa semana"
+    "Save $5 in a prosperity jar",
+    "Write down 3 things I'm financially grateful for",
+    "Ask for a discount on a purchase today",
+    "Visualize your bank account growing for 2 minutes",
+    "Organize a drawer or space as an abundance ritual",
+    "Donate $1 to someone in need",
+    "Write down an idea to earn extra income",
+    "Calculate how much you've saved this week"
   ]
 
   const getMicroActionOfDay = () => {
@@ -41,9 +41,9 @@ export default function HomePage() {
   }
 
   const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'BRL'
+      currency: 'USD'
     }).format(value)
   }
 
@@ -92,11 +92,11 @@ export default function HomePage() {
               </div>
               
               <h1 className="text-2xl font-bold text-purple-800 dark:text-purple-200 mb-4">
-                Bem-vindo ao Fluxo de Abundância!
+                Welcome to Abundance Flow!
               </h1>
               
               <p className="text-purple-600 dark:text-purple-300 mb-6">
-                Vamos começar sua jornada de abundância cadastrando sua renda
+                Let's start your journey of abundance by setting up your income
               </p>
               
               <button
@@ -104,7 +104,7 @@ export default function HomePage() {
                 className="bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2 mx-auto"
               >
                 <Sparkles className="w-5 h-5" />
-                Cadastrar Renda
+                Set Up Income
               </button>
             </div>
           </div>
@@ -137,11 +137,11 @@ export default function HomePage() {
                     <div className="w-8 h-8 bg-amber-500 dark:bg-amber-400 rounded-full mx-auto mb-2 flex items-center justify-center">
                       <Home className="w-4 h-4 text-white dark:text-amber-900" />
                     </div>
-                    <h3 className="text-xs font-semibold text-amber-800 dark:text-amber-200 mb-1">Essenciais</h3>
+                    <h3 className="text-xs font-semibold text-amber-800 dark:text-amber-200 mb-1">Essentials</h3>
                     <p className="text-lg font-bold text-amber-900 dark:text-amber-100">
                       {formatCurrency(buckets.essentials)}
                     </p>
-                    <p className="text-xs text-amber-600 dark:text-amber-300">50% da renda</p>
+                    <p className="text-xs text-amber-600 dark:text-amber-300">50% of income</p>
                   </div>
                 </div>
 
@@ -151,11 +151,11 @@ export default function HomePage() {
                     <div className="w-8 h-8 bg-purple-500 dark:bg-purple-400 rounded-full mx-auto mb-2 flex items-center justify-center">
                       <Heart className="w-4 h-4 text-white dark:text-purple-900" />
                     </div>
-                    <h3 className="text-xs font-semibold text-purple-800 dark:text-purple-200 mb-1">Prazeres</h3>
+                    <h3 className="text-xs font-semibold text-purple-800 dark:text-purple-200 mb-1">Pleasures</h3>
                     <p className="text-lg font-bold text-purple-900 dark:text-purple-100">
                       {formatCurrency(buckets.desires)}
                     </p>
-                    <p className="text-xs text-purple-600 dark:text-purple-300">30% da renda</p>
+                    <p className="text-xs text-purple-600 dark:text-purple-300">30% of income</p>
                   </div>
                 </div>
 
@@ -165,11 +165,11 @@ export default function HomePage() {
                     <div className="w-8 h-8 bg-emerald-500 dark:bg-emerald-400 rounded-full mx-auto mb-2 flex items-center justify-center">
                       <TrendingUp className="w-4 h-4 text-white dark:text-emerald-900" />
                     </div>
-                    <h3 className="text-xs font-semibold text-emerald-800 dark:text-emerald-200 mb-1">Abundância</h3>
+                    <h3 className="text-xs font-semibold text-emerald-800 dark:text-emerald-200 mb-1">Abundance</h3>
                     <p className="text-lg font-bold text-emerald-900 dark:text-emerald-100">
                       {formatCurrency(buckets.abundance)}
                     </p>
-                    <p className="text-xs text-emerald-600 dark:text-emerald-300">20% da renda</p>
+                    <p className="text-xs text-emerald-600 dark:text-emerald-300">20% of income</p>
                   </div>
                 </div>
               </div>
@@ -179,10 +179,10 @@ export default function HomePage() {
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
                     <Droplet className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                    Copo da Abundância
+                    Cup of Abundance
                   </h2>
                   <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                    {Math.round((buckets.abundance / Math.max(totalIncome * 0.2, 1)) * 100)}% preenchido
+                    {Math.round((buckets.abundance / Math.max(totalIncome * 0.2, 1)) * 100)}% filled
                   </span>
                 </div>
                 
@@ -203,7 +203,7 @@ export default function HomePage() {
                 </div>
                 
                 <p className="text-center text-sm text-emerald-600 dark:text-emerald-300 mt-3">
-                  ✨ Sua energia de abundância está se manifestando
+                  ✨ Your abundance energy is manifesting
                 </p>
               </div>
 
@@ -215,13 +215,13 @@ export default function HomePage() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-purple-800 dark:text-purple-200 mb-2">
-                      ✨ Micro-ação de Prosperidade Hoje
+                      ✨ Prosperity Micro-Action Today
                     </h3>
                     <p className="text-purple-700 dark:text-purple-300 text-sm mb-3">
                       {getMicroActionOfDay()}
                     </p>
                     <button className="bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 transform hover:scale-105">
-                      ✓ Feito!
+                      ✓ Done!
                     </button>
                   </div>
                 </div>
@@ -230,10 +230,10 @@ export default function HomePage() {
               {/* Mensagem Motivacional */}
               <div className="bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-900/20 dark:to-yellow-900/20 p-6 rounded-2xl border border-amber-200 dark:border-amber-700/50 text-center">
                 <h3 className="font-bold text-amber-800 dark:text-amber-200 mb-2">
-                  🌟 Energia de Abundância Ativa
+                  🌟 Abundance Energy Active
                 </h3>
                 <p className="text-amber-700 dark:text-amber-300 text-sm">
-                  Você está alinhando sua energia financeira com a prosperidade. Continue nutrindo essa vibração positiva!
+                  You're aligning your financial energy with prosperity. Keep nurturing this positive vibration!
                 </p>
               </div>
             </div>

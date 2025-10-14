@@ -8,34 +8,34 @@ const BottomNavigation = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Planner financeiro navigation
+  // Abundance Flow navigation
   const navItems = [
     {
-      label: "Início",
+      label: "Home",
       icon: Home,
       path: "/",
       active: pathname === "/",
     },
     {
-      label: "Renda",
+      label: "Income",
       icon: PlusCircle,
       path: "/renda",
       active: pathname.includes("/renda"),
     },
     {
-      label: "Baldes",
+      label: "Buckets",
       icon: Wallet,
       path: "/baldes",
       active: pathname.includes("/baldes"),
     },
     {
-      label: "Progresso",
+      label: "Progress",
       icon: TrendingUp,
       path: "/progress",
       active: pathname.includes("/progress"),
     },
     {
-      label: "Bônus",
+      label: "Bonus",
       icon: Gift,
       path: "/bonus",
       active: pathname.includes("/bonus"),
