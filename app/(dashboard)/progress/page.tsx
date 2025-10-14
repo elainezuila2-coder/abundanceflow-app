@@ -15,7 +15,10 @@ import {
   Sparkles,
   Shield,
   Gem,
-  Diamond
+  Diamond,
+  Coins,
+  Heart,
+  Zap
 } from 'lucide-react';
 
 interface UserProgress {
