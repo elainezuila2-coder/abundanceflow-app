@@ -45,7 +45,7 @@ export default function MetasPage() {
   const [filtro, setFiltro] = useState<'todas' | 'pendentes' | 'concluidas'>('todas');
 
   useEffect(() => {
-    // Carregar metas do localStorage
+    // Load goals from localStorage
     const metasSalvas = localStorage.getItem('metasAbundancia');
     if (metasSalvas) {
       const parsed = JSON.parse(metasSalvas).map((meta: any) => ({
@@ -54,12 +54,12 @@ export default function MetasPage() {
       }));
       setMetas(parsed);
     } else {
-      // Metas padrão para demonstrar
+      // Default goals for demonstration
       const metasPadrao: MetaAbundancia[] = [
         {
           id: '1',
-          titulo: 'Guardar R$ 1.000 este mês',
-          descricao: 'Meta de economia mensal para reserva de emergência',
+          titulo: 'Save $1,000 this month',
+          descricao: 'Monthly savings goal for emergency fund',
           valorAlvo: 1000,
           valorAtual: 450,
           prazo: '2024-12-31',
@@ -70,8 +70,8 @@ export default function MetasPage() {
         },
         {
           id: '2',
-          titulo: 'Praticar gratidão financeira',
-          descricao: 'Listar 3 coisas pelas quais sou grato financeiramente todos os dias',
+          titulo: 'Practice financial gratitude',
+          descricao: 'List 3 things I am grateful for financially every day',
           valorAlvo: 90,
           valorAtual: 67,
           prazo: '2024-12-31',
@@ -82,8 +82,8 @@ export default function MetasPage() {
         },
         {
           id: '3',
-          titulo: 'Investir R$ 500 em renda fixa',
-          descricao: 'Aplicar parte do balde de abundância em investimentos seguros',
+          titulo: 'Invest $500 in fixed income',
+          descricao: 'Apply part of the abundance bucket to safe investments',
           valorAlvo: 500,
           valorAtual: 500,
           prazo: '2024-12-15',
@@ -186,14 +186,14 @@ export default function MetasPage() {
   };
 
   const formatarMoeda = (valor: number) => {
-    return new Intl.NumberFormat('pt-BR', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'BRL'
+      currency: 'USD'
     }).format(valor);
   };
 
   const formatarData = (data: string) => {
-    return new Date(data).toLocaleDateString('pt-BR');
+    return new Date(data).toLocaleDateString('en-US');
   };
 
   const metasFiltradas = metas.filter(meta => {
@@ -213,19 +213,19 @@ export default function MetasPage() {
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">🎯</div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
-            Metas de Abundância
+            Abundance Goals
           </h1>
           <p className="text-gray-600">
-            Manifeste suas conquistas financeiras
+            Manifest your financial achievements
           </p>
         </div>
 
-        {/* Progresso Geral */}
+        {/* Overall Progress */}
         <Card className="mb-6 bg-gradient-to-r from-violet-50 to-purple-100 border-violet-300">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center text-lg">
               <CheckSquare className="w-5 h-5 text-violet-600 mr-2" />
-              Seu Progresso
+              Your Progress
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -240,13 +240,13 @@ export default function MetasPage() {
                 />
               </div>
               <p className="text-sm text-violet-700">
-                {metas.filter(m => m.concluida).length} de {metas.length} metas alcançadas
+                {metas.filter(m => m.concluida).length} of {metas.length} goals achieved
               </p>
             </div>
           </CardContent>
         </Card>
 
-        {/* Filtros e Botão Adicionar */}
+        {/* Filters and Add Button */}
         <div className="flex gap-2 mb-6">
           <Button
             onClick={() => setFiltro('todas')}
@@ -254,7 +254,7 @@ export default function MetasPage() {
             size="sm"
             className="flex-1"
           >
-            Todas ({metas.length})
+            All ({metas.length})
           </Button>
           <Button
             onClick={() => setFiltro('pendentes')}
@@ -262,7 +262,7 @@ export default function MetasPage() {
             size="sm"
             className="flex-1"
           >
-            Pendentes ({metas.filter(m => !m.concluida).length})
+            Pending ({metas.filter(m => !m.concluida).length})
           </Button>
           <Button
             onClick={() => setFiltro('concluidas')}
@@ -270,7 +270,7 @@ export default function MetasPage() {
             size="sm"
             className="flex-1"
           >
-            Concluídas ({metas.filter(m => m.concluida).length})
+            Completed ({metas.filter(m => m.concluida).length})
           </Button>
         </div>
 
@@ -280,24 +280,24 @@ export default function MetasPage() {
             className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-medium py-3 mb-6"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Nova Meta de Abundância
+            New Abundance Goal
           </Button>
         ) : (
           <Card className="mb-6 bg-white border-gray-200">
             <CardHeader>
-              <CardTitle className="text-lg">Criar Nova Meta</CardTitle>
+              <CardTitle className="text-lg">Create New Goal</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <input
                 type="text"
-                placeholder="Título da meta (ex: Guardar R$ 500 este mês)"
+                placeholder="Goal title (e.g., Save $500 this month)"
                 value={novaMeta.titulo}
                 onChange={(e) => setNovaMeta({...novaMeta, titulo: e.target.value})}
                 className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               />
 
               <textarea
-                placeholder="Descrição da meta..."
+                placeholder="Goal description..."
                 value={novaMeta.descricao}
                 onChange={(e) => setNovaMeta({...novaMeta, descricao: e.target.value})}
                 className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -307,7 +307,7 @@ export default function MetasPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Valor Alvo (R$)
+                    Target Value ($)
                   </label>
                   <input
                     type="number"
@@ -319,7 +319,7 @@ export default function MetasPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Prazo
+                    Deadline
                   </label>
                   <input
                     type="date"
@@ -332,14 +332,14 @@ export default function MetasPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Categoria
+                  Category
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { value: 'economia', label: '💰 Economia' },
-                    { value: 'investimento', label: '📈 Investimento' },
-                    { value: 'gratidao', label: '🙏 Gratidão' },
-                    { value: 'manifestacao', label: '✨ Manifestação' }
+                    { value: 'economia', label: '💰 Savings' },
+                    { value: 'investimento', label: '📈 Investment' },
+                    { value: 'gratidao', label: '🙏 Gratitude' },
+                    { value: 'manifestacao', label: '✨ Manifestation' }
                   ].map(cat => (
                     <button
                       key={cat.value}
@@ -359,17 +359,17 @@ export default function MetasPage() {
               <div className="flex gap-2">
                 <Button onClick={adicionarMeta} className="flex-1 bg-purple-600 hover:bg-purple-700">
                   <CheckCircle className="w-4 h-4 mr-2" />
-                  Criar Meta
+                  Create Goal
                 </Button>
                 <Button onClick={() => setShowForm(false)} variant="outline" className="flex-1">
-                  Cancelar
+                  Cancel
                 </Button>
               </div>
             </CardContent>
           </Card>
         )}
 
-        {/* Lista de Metas */}
+        {/* Goals List */}
         <div className="space-y-4">
           {metasFiltradas.length === 0 ? (
             <Card className="bg-gradient-to-r from-amber-50 to-emerald-50 border-amber-200">
@@ -377,17 +377,17 @@ export default function MetasPage() {
                 <div className="text-center">
                   <div className="text-6xl mb-4">🌟</div>
                   <h3 className="text-xl font-bold text-amber-900 mb-2">
-                    Nenhuma meta ainda
+                    No goals yet
                   </h3>
                   <p className="text-amber-700 mb-4">
-                    Comece criando sua primeira meta de abundância e manifeste sua prosperidade!
+                    Start creating your first abundance goal and manifest your prosperity!
                   </p>
                   <Button
                     onClick={() => setShowForm(true)}
                     className="bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-600 hover:to-emerald-600"
                   >
                     <Plus className="w-4 h-4 mr-2" />
-                    Criar Primeira Meta
+                    Create First Goal
                   </Button>
                 </div>
               </CardContent>
@@ -445,10 +445,15 @@ export default function MetasPage() {
                         <div className="flex items-center gap-2 mb-3">
                           <Badge className={`${getCorCategoria(meta.categoria)} border-0`}>
                             <IconeCategoria className="w-3 h-3 mr-1" />
-                            {meta.categoria}
+                            {meta.categoria === 'economia' ? 'savings' :
+                             meta.categoria === 'investimento' ? 'investment' :
+                             meta.categoria === 'gratidao' ? 'gratitude' :
+                             meta.categoria === 'manifestacao' ? 'manifestation' : meta.categoria}
                           </Badge>
                           <Badge variant="outline" className={getCorPrioridade(meta.prioridade)}>
-                            {meta.prioridade}
+                            {meta.prioridade === 'alta' ? 'high' :
+                             meta.prioridade === 'media' ? 'medium' :
+                             meta.prioridade === 'baixa' ? 'low' : meta.prioridade}
                           </Badge>
                           {meta.prazo && (
                             <Badge variant="outline" className="text-xs">
@@ -461,7 +466,7 @@ export default function MetasPage() {
                         {meta.valorAlvo > 0 && (
                           <div className="space-y-2">
                             <div className="flex justify-between text-sm">
-                              <span className="text-gray-600">Progresso</span>
+                              <span className="text-gray-600">Progress</span>
                               <span className="font-medium">
                                 {formatarMoeda(meta.valorAtual)} / {formatarMoeda(meta.valorAlvo)}
                               </span>
@@ -474,7 +479,7 @@ export default function MetasPage() {
                             </div>
                             <div className="flex justify-between items-center">
                               <span className="text-xs text-gray-500">
-                                {Math.round(progresso)}% concluído
+                                {Math.round(progresso)}% completed
                               </span>
                               <div className="flex items-center gap-1">
                                 <button
@@ -502,16 +507,16 @@ export default function MetasPage() {
           )}
         </div>
 
-        {/* Mensagem Motivacional */}
+        {/* Motivational Message */}
         <Card className="mt-6 bg-gradient-to-r from-pink-50 to-rose-50 border-pink-200">
           <CardContent className="pt-6">
             <div className="text-center">
               <div className="text-3xl mb-2">💫</div>
               <p className="text-pink-800 font-medium">
-                &quot;Cada pequena vitória financeira é um passo para sua abundância infinita&quot;
+                "Every small financial victory is a step toward your infinite abundance"
               </p>
               <p className="text-sm text-pink-600 mt-2">
-                Continue criando e conquistando! ✨
+                Keep creating and achieving! ✨
               </p>
             </div>
           </CardContent>

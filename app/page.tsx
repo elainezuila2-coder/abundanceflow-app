@@ -114,12 +114,19 @@ export default function HomePage() {
             <div className="max-w-md mx-auto pt-8 pb-20">
               {/* Header */}
               <div className="text-center mb-8">
-                <h1 className="text-3xl font-bold text-purple-800 dark:text-purple-200 mb-2">
-                  Fluxo de Abundância
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-violet-800 bg-clip-text text-transparent mb-4">
+                  Welcome to Flow of Abundance
                 </h1>
-                <p className="text-purple-600 dark:text-purple-300">
-                  Renda Total: {formatCurrency(totalIncome)}
+                <p className="text-gray-600 mb-6">
+                  Let's start your journey of conscious prosperity by setting up your income
                 </p>
+                <a
+                  href="/renda"
+                  className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-violet-600 text-white rounded-lg font-medium hover:from-purple-600 hover:to-violet-700 transition-all duration-200"
+                >
+                  Set Up Income
+                  <Sparkles className="w-5 h-5 ml-2" />
+                </a>
               </div>
 
               {/* Baldes da Prosperidade */}

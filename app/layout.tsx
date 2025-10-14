@@ -9,8 +9,8 @@ import { I18nProvider } from "@/components/i18n-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Fluxo de Abundância',
-  description: 'Planner de dinheiro com linguagem LoA-pé-no-chão'
+  title: 'Abundance Flow',
+  description: 'Money planner with Law of Attraction language - grounded and practical'
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"

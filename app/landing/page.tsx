@@ -39,12 +39,12 @@ export default function LandingPage() {
               </svg>
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-amber-600 to-green-600 bg-clip-text text-transparent">
-              Fluxo de Abundância
+              Flow of Abundance
             </span>
           </div>
           
           <Button className="bg-gradient-to-r from-amber-500 to-green-500 hover:from-amber-600 hover:to-green-600 text-white">
-            Começar Agora
+            Start Now
           </Button>
         </div>
       </header>
@@ -53,27 +53,27 @@ export default function LandingPage() {
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <Badge className="mb-6 bg-gradient-to-r from-amber-100 to-green-100 text-amber-800 dark:from-amber-900 dark:to-green-900 dark:text-amber-200">
-            🌟 Método 50/30/20 + Lei da Atração
+            🌟 50/30/20 Method + Law of Attraction
           </Badge>
           
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-amber-600 via-orange-600 to-green-600 bg-clip-text text-transparent">
-            Transforme Sua Relação com o Dinheiro
+            Transform Your Relationship with Money
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-            Pare de &quot;atrair prosperidade&quot; sem prática real. Nosso planner une <strong>Lei da Atração</strong> com 
-            <strong> estratégia financeira comprovada</strong> para resultados reais.
+            Stop &quot;attracting prosperity&quot; without real strategy. Our planner combines <strong>Law of Attraction</strong> with 
+            <strong>proven financial strategy</strong> for tangible results.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <Button size="lg" className="bg-gradient-to-r from-amber-500 to-green-500 hover:from-amber-600 hover:to-green-600 text-white px-8 py-4 text-lg">
               <Sparkles className="w-5 h-5 mr-2" />
-              Começar Minha Transformação
+              Start My Transformation
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
             
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              ✨ Sem truques, sem ilusão - apenas abundância real
+              ✨ No gimmicks, no illusion - just real abundance
             </p>
           </div>
           
@@ -81,15 +81,15 @@ export default function LandingPage() {
           <div className="flex flex-wrap justify-center items-center gap-8 text-sm text-gray-600 dark:text-gray-400">
             <div className="flex items-center">
               <Users className="w-4 h-4 mr-2" />
-              +1.247 pessoas transformadas
+              +1,247 people transformed
             </div>
             <div className="flex items-center">
               <Star className="w-4 h-4 mr-2 text-yellow-500" />
-              4.9/5 estrelas
+              4.9/5 star rating
             </div>
             <div className="flex items-center">
               <Shield className="w-4 h-4 mr-2" />
-              Garantia de 30 dias
+              30-day guarantee
             </div>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function LandingPage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-              Você Já Tentou &quot;Atrair Prosperidade&quot; Mas...
+              You've Tried &quot;Attracting Prosperity&quot; But...
             </h2>
           </div>
           
@@ -110,9 +110,9 @@ export default function LandingPage() {
                 <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <DollarSign className="w-8 h-8 text-red-600" />
                 </div>
-                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Continua Endividado</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Still in Debt</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  Visualiza, afirma, manifesta... mas as contas continuam no vermelho e a ansiedade só cresce.
+                  Visualize, affirm, manifest... but bills keep piling up and anxiety won't go away.
                 </p>
               </CardContent>
             </Card>
@@ -122,9 +122,9 @@ export default function LandingPage() {
                 <div className="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Heart className="w-8 h-8 text-orange-600" />
                 </div>
-                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Sente Culpa & Frustração</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Feel Shame & Frustration</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  &quot;Por que não consigo manifestar abundância? Deve ser minha vibração baixa...&quot; A culpa destrói sua autoestima.
+                  &quot;Why can't I manifest abundance? My vibration must be too low...&quot; The guilt destroys your self-esteem.
                 </p>
               </CardContent>
             </Card>
@@ -134,9 +134,9 @@ export default function LandingPage() {
                 <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Clock className="w-8 h-8 text-yellow-600" />
                 </div>
-                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Perde Tempo Preciosa</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Waste Precious Time</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  Anos tentando &quot;elevar a frequência&quot; sem ação prática. Enquanto isso, as oportunidades passam.
+                  Years trying to &quot;elevate your frequency&quot; without practical action. Meanwhile, opportunities pass you by.
                 </p>
               </CardContent>
             </Card>
@@ -148,12 +148,12 @@ export default function LandingPage() {
       <section className="py-16 px-4">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-            A Solução: Lei da Atração + Pé no Chão
+            The Solution: Law of Attraction + Feet on the Ground
           </h2>
           
           <p className="text-xl text-gray-700 dark:text-gray-300 mb-12 max-w-3xl mx-auto">
-            Nosso método revolucionário combina a <strong>espiritualidade da Lei da Atração</strong> com 
-            a <strong>estratégia financeira comprovada 50/30/20</strong> para criar abundância real.
+            Our revolutionary method combines the <strong>spirituality of Law of Attraction</strong> with 
+            the <strong>proven financial strategy 50/30/20</strong> to create real abundance.
           </p>
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -163,8 +163,8 @@ export default function LandingPage() {
                   <Check className="w-4 h-4 text-white" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">Método 50/30/20 Automatizado</h4>
-                  <p className="text-gray-600 dark:text-gray-400">50% essenciais, 30% prazeres, 20% balde da abundância. O app calcula tudo automaticamente.</p>
+                  <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">50/30/20 Method Automatized</h4>
+                  <p className="text-gray-600 dark:text-gray-400">50% essentials, 30% pleasures, 20% abundance bucket. The app calculates everything automatically.</p>
                 </div>
               </div>
               
@@ -173,8 +173,8 @@ export default function LandingPage() {
                   <Check className="w-4 h-4 text-white" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">Micro-rituais LoA Diários</h4>
-                  <p className="text-gray-600 dark:text-gray-400">Ações práticas de abundância: guardar R$ 5, anotar gratidão financeira, pedir desconto.</p>
+                  <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">Daily LoA Micro-rituals</h4>
+                  <p className="text-gray-600 dark:text-gray-400">Practical abundance actions: save R$ 5, write financial gratitude, ask for discounts.</p>
                 </div>
               </div>
               
@@ -184,7 +184,7 @@ export default function LandingPage() {
                 </div>
                 <div className="text-left">
                   <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">Visual &quot;Copo Enchendo&quot;</h4>
-                  <p className="text-gray-600 dark:text-gray-400">Acompanhe sua abundância crescendo visualmente. Celebre cada centavo conquistado!</p>
+                  <p className="text-gray-600 dark:text-gray-400">Track your abundance growing visually. Celebrate every centavo conquered!</p>
                 </div>
               </div>
             </div>
@@ -193,31 +193,31 @@ export default function LandingPage() {
             <div className="bg-gray-900 rounded-3xl p-6 shadow-2xl">
               <div className="bg-gradient-to-br from-amber-50 to-green-50 rounded-2xl p-6 space-y-4">
                 <div className="text-center">
-                  <h3 className="text-lg font-semibold text-gray-800">Seus Baldes da Prosperidade</h3>
+                  <h3 className="text-lg font-semibold text-gray-800">Your Prosperity Buckets</h3>
                 </div>
                 
                 <div className="grid grid-cols-3 gap-3">
                   <div className="bg-gradient-to-b from-amber-100 to-amber-200 p-3 rounded-lg text-center">
-                    <div className="text-xs text-amber-800 mb-1">Essenciais</div>
+                    <div className="text-xs text-amber-800 mb-1">Essentials</div>
                     <div className="font-bold text-amber-800">R$ 2.500</div>
                     <div className="text-xs text-amber-600">50%</div>
                   </div>
                   
                   <div className="bg-gradient-to-b from-purple-100 to-purple-200 p-3 rounded-lg text-center">
-                    <div className="text-xs text-purple-800 mb-1">Prazeres</div>
+                    <div className="text-xs text-purple-800 mb-1">Pleasures</div>
                     <div className="font-bold text-purple-800">R$ 1.500</div>
                     <div className="text-xs text-purple-600">30%</div>
                   </div>
                   
                   <div className="bg-gradient-to-b from-green-100 to-green-200 p-3 rounded-lg text-center">
-                    <div className="text-xs text-green-800 mb-1">Abundância</div>
+                    <div className="text-xs text-green-800 mb-1">Abundance</div>
                     <div className="font-bold text-green-800">R$ 1.000</div>
                     <div className="text-xs text-green-600">20%</div>
                   </div>
                 </div>
                 
                 <div className="bg-white p-3 rounded-lg">
-                  <div className="text-sm text-gray-700 mb-2">💫 Micro-ação de hoje:</div>
+                  <div className="text-sm text-gray-700 mb-2">💫 Micro-action of today:</div>
                   <div className="text-xs bg-gradient-to-r from-amber-50 to-green-50 p-2 rounded">
                     &quot;Anote 3 gratidões financeiras no seu celular&quot;
                   </div>
@@ -233,7 +233,7 @@ export default function LandingPage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-              O Que Você Vai Conquistar
+              What You&apos;ll Conquer
             </h2>
           </div>
           
@@ -241,26 +241,26 @@ export default function LandingPage() {
             {[
               {
                 icon: TrendingUp,
-                title: "Sai do Vermelho",
-                description: "Em 30 dias você terá controle total das suas finanças e um plano claro para crescer.",
+                title: "Get Out of Red",
+                description: "In 30 days you&apos;ll have full control of your finances and a clear plan to grow.",
                 color: "text-green-600"
               },
               {
                 icon: Heart,
-                title: "Autoestima Elevada", 
-                description: "Pare de se culpar. Cada pequena vitória reconstrói sua confiança e autoestima.",
+                title: "Elevated Self-esteem", 
+                description: "Stop blaming yourself. Every small victory rebuilds your confidence and self-esteem.",
                 color: "text-pink-600"
               },
               {
                 icon: Sparkles,
-                title: "Abundância Tangível",
-                description: "Veja seu 'copo da abundância' encher todo mês. Prosperidade que você pode tocar!",
+                title: "Tangible Abundance",
+                description: "See your &apos;copo da abundância&apos; fill every month. Prosperity you can touch!",
                 color: "text-amber-600"
               },
               {
                 icon: Shield,
-                title: "Paz Mental",
-                description: "Durma tranquilo sabendo que tem reserva de emergência e está no controle.",
+                title: "Mental Peace",
+                description: "Sleep soundly knowing you have an emergency reserve and are in control.",
                 color: "text-blue-600"
               }
             ].map((benefit, index) => (
@@ -283,7 +283,7 @@ export default function LandingPage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-              Histórias de Transformação Real
+              Real Transformation Stories
             </h2>
           </div>
           
@@ -332,7 +332,7 @@ export default function LandingPage() {
         <div className="container mx-auto">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-              Transforme Sua Vida Financeira Hoje
+              Transform Your Financial Life Today
             </h2>
             
             <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-2xl mb-8">
@@ -347,27 +347,27 @@ export default function LandingPage() {
                   <div className="space-y-3 text-left">
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Método 50/30/20 automatizado</span>
+                      <span className="text-gray-700 dark:text-gray-300">50/30/20 Method automatized</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Micro-rituais LoA personalizados</span>
+                      <span className="text-gray-700 dark:text-gray-300">Daily LoA Micro-rituals</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Visual "copo da abundância"</span>
+                      <span className="text-gray-700 dark:text-gray-300">Visual &quot;copo da abundância&quot;</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Alertas motivacionais diários</span>
+                      <span className="text-gray-700 dark:text-gray-300">Daily Motivational Alerts</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Suporte via WhatsApp</span>
+                      <span className="text-gray-700 dark:text-gray-300">WhatsApp Support</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Check className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700 dark:text-gray-300">Garantia incondicional 30 dias</span>
+                      <span className="text-gray-700 dark:text-gray-300">30-day unconditional guarantee</span>
                     </div>
                   </div>
                 </div>
@@ -375,18 +375,18 @@ export default function LandingPage() {
                 <div className="space-y-4">
                   <Button size="lg" className="w-full bg-gradient-to-r from-amber-500 to-green-500 hover:from-amber-600 hover:to-green-600 text-white py-4 text-lg">
                     <Sparkles className="w-5 h-5 mr-2" />
-                    Começar Minha Transformação
+                    Start My Transformation
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                   
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    ✨ Acesso imediato • Sem compromisso • Cancele quando quiser
+                    ✨ Immediate access • No commitment • Cancel when you want
                   </p>
                   
                   <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
-                    <div className="text-sm text-green-800 dark:text-green-200 font-semibold mb-2">🔒 Garantia Total de 30 Dias</div>
+                    <div className="text-sm text-green-800 dark:text-green-200 font-semibold mb-2">🔒 Total 30-day Guarantee</div>
                     <div className="text-xs text-green-700 dark:text-green-300">
-                      Se não sair do vermelho ou não sentir mais confiança com seu dinheiro, devolvemos 100% do seu investimento.
+                      If you&apos;re not out of red or don&apos;t feel more confidence with your money, we&apos;ll refund 100% of your investment.
                     </div>
                   </div>
                 </div>
@@ -394,8 +394,8 @@ export default function LandingPage() {
             </div>
             
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Mais de <strong>1.200 pessoas</strong> já transformaram suas finanças. 
-              Você será a próxima? 🌟
+              More than <strong>1.200 people</strong> have transformed their finances. 
+              You&apos;ll be next? 🌟
             </p>
           </div>
         </div>
@@ -406,7 +406,7 @@ export default function LandingPage() {
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6">
-              Perguntas Frequentes
+              Frequently Asked Questions
             </h2>
           </div>
           
@@ -444,22 +444,22 @@ export default function LandingPage() {
       <section className="py-16 px-4 bg-gradient-to-br from-amber-600 to-green-600 text-white">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Sua Abundância Está a Um Clique de Distância
+            Your Abundance is a Click Away
           </h2>
           
           <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            Pare de tentar "atrair" sem estratégia. Junte-se às mais de 1.200 pessoas 
-            que já transformaram suas vidas financeiras com nosso método único.
+            Stop trying to &quot;attract&quot; without strategy. Join the more than 1.200 people 
+            who have transformed their financial lives with our unique method.
           </p>
           
           <Button size="lg" className="bg-white text-amber-600 hover:bg-gray-100 px-8 py-4 text-lg mb-6">
             <Sparkles className="w-5 h-5 mr-2" />
-            Sim, Quero Transformar Minha Vida
+            Yes, I Want to Transform My Life
             <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
           
           <p className="text-sm opacity-80">
-            ✨ Oferta válida apenas hoje • Última chance • Vagas limitadas
+            ✨ Offer valid only today • Last chance • Limited spots
           </p>
         </div>
       </section>
@@ -482,10 +482,10 @@ export default function LandingPage() {
                 />
               </svg>
             </div>
-            <span className="text-lg font-semibold text-white">Fluxo de Abundância</span>
+            <span className="text-lg font-semibold text-white">Flow of Abundance</span>
           </div>
           <p className="text-sm">
-            © 2024 Fluxo de Abundância. Transformando vidas através da abundância consciente.
+            © 2024 Flow of Abundance. Transforming lives through conscious abundance.
           </p>
         </div>
       </footer>

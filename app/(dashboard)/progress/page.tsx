@@ -80,44 +80,44 @@ export default function ProgressPage() {
   const afirmacoes: Afirmacao[] = [
     {
       id: '1',
-      texto: 'Eu atraio abundância com naturalidade e alegria em minha vida.',
+      texto: 'I attract abundance with naturalness and joy in my life.',
       tipo: 'prosperidade',
-      categoria: 'Básica',
+      categoria: 'Basic',
       unlocked: userProgress.streakAtual >= 1
     },
     {
       id: '2',
-      texto: 'Cada real que entra em minha vida multiplica-se abundantemente.',
+      texto: 'Every dollar that enters my life multiplies abundantly.',
       tipo: 'prosperidade',
-      categoria: 'Intermediária',
+      categoria: 'Intermediate',
       unlocked: userProgress.streakAtual >= 3
     },
     {
       id: '3',
-      texto: 'Eu sou grato(a) por cada oportunidade financeira que se manifesta.',
+      texto: 'I am grateful for every financial opportunity that manifests.',
       tipo: 'gratidao',
-      categoria: 'Intermediária',
+      categoria: 'Intermediate',
       unlocked: userProgress.streakAtual >= 5
     },
     {
       id: '4',
-      texto: 'Eu tomo decisões financeiras inteligentes que geram prosperidade.',
+      texto: 'I make intelligent financial decisions that generate prosperity.',
       tipo: 'acao',
-      categoria: 'Avançada',
+      categoria: 'Advanced',
       unlocked: userProgress.streakAtual >= 7
     },
     {
       id: '5',
-      texto: 'Minha energia de abundância atrai mais prosperidade todos os dias.',
+      texto: 'My abundance energy attracts more prosperity every day.',
       tipo: 'manifestacao',
-      categoria: 'Mestre',
+      categoria: 'Master',
       unlocked: userProgress.streakAtual >= 10
     },
     {
       id: '6',
-      texto: 'Eu celebro cada pequena vitória financeira com gratidão profunda.',
+      texto: 'I celebrate every small financial victory with deep gratitude.',
       tipo: 'gratidao',
-      categoria: 'Mestre',
+      categoria: 'Master',
       unlocked: userProgress.streakAtual >= 12
     }
   ];
@@ -126,8 +126,8 @@ export default function ProgressPage() {
   const conquistas: Conquista[] = [
     {
       id: 'primeira-economia',
-      titulo: 'Primeira Semente',
-      descricao: 'Guardou seu primeiro R$ 5 de abundância',
+      titulo: 'First Seed',
+      descricao: 'Saved your first $5 of abundance',
       icone: Coins,
       conquistada: true,
       cor: 'text-yellow-500',
@@ -136,8 +136,8 @@ export default function ProgressPage() {
     },
     {
       id: 'streak-7',
-      titulo: 'Manifestador Constante',
-      descricao: '7 dias consecutivos de prática financeira',
+      titulo: 'Constant Manifestor',
+      descricao: '7 consecutive days of financial practice',
       icone: Flame,
       conquistada: true,
       cor: 'text-orange-500',
@@ -146,8 +146,8 @@ export default function ProgressPage() {
     },
     {
       id: 'investidor-sabio',
-      titulo: 'Investidor Consciente',
-      descricao: 'Aplicou 20% da renda em investimentos',
+      titulo: 'Wise Investor',
+      descricao: 'Applied 20% of income to investments',
       icone: Target,
       conquistada: false,
       cor: 'text-green-500',
@@ -156,8 +156,8 @@ export default function ProgressPage() {
     },
     {
       id: 'mestre-gratidao',
-      titulo: 'Mestre da Gratidão',
-      descricao: 'Praticou gratidão financeira por 30 dias',
+      titulo: 'Gratitude Master',
+      descricao: 'Practiced financial gratitude for 30 days',
       icone: Heart,
       conquistada: false,
       cor: 'text-pink-500',
@@ -166,8 +166,8 @@ export default function ProgressPage() {
     },
     {
       id: 'mentor-prosperidade',
-      titulo: 'Mentor da Prosperidade',
-      descricao: 'Ajudou 5 pessoas em sua jornada financeira',
+      titulo: 'Prosperity Mentor',
+      descricao: 'Helped 5 people on their wealth journey',
       icone: Users,
       conquistada: false,
       cor: 'text-blue-500',
@@ -176,8 +176,8 @@ export default function ProgressPage() {
     },
     {
       id: 'mestre-manifestacao',
-      titulo: 'Mestre Manifestador',
-      descricao: 'Atingiu R$ 10.000 em reserva de emergência',
+      titulo: 'Manifestation Master',
+      descricao: 'Reached $10,000 in emergency fund',
       icone: Crown,
       conquistada: false,
       cor: 'text-purple-500',
@@ -258,11 +258,12 @@ export default function ProgressPage() {
           <div className={`inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-r ${getNivelColor(userProgress.nivel)} text-white mb-4 shadow-lg`}>
             <NivelIcon className="w-10 h-10" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-800 mb-1">
-            Nível {userProgress.nivel}
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
+            Your Abundance Progress
           </h1>
-          <p className="text-gray-600 mb-4">
-            Mestre Manifestador
+          
+          <p className="text-gray-600">
+            Your journey of manifestation in numbers
           </p>
 
           {/* Barra de Progresso do Nível */}
@@ -284,7 +285,7 @@ export default function ProgressPage() {
         </div>
 
         {/* Estatísticas Principais */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4 mb-6">
           <Card className="bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
             <CardContent className="pt-4 pb-4">
               <div className="text-center">
@@ -293,7 +294,7 @@ export default function ProgressPage() {
                   {userProgress.streakAtual}
                 </div>
                 <p className="text-xs text-amber-700">
-                  Dias consecutivos
+                  Consecutive days
                 </p>
               </div>
             </CardContent>
@@ -307,7 +308,7 @@ export default function ProgressPage() {
                   {userProgress.energiaProsperidade}%
                 </div>
                 <p className="text-xs text-emerald-700">
-                  Energia de abundância
+                  Abundance energy
                 </p>
               </div>
             </CardContent>
@@ -319,7 +320,7 @@ export default function ProgressPage() {
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center text-lg">
               <Trophy className="w-5 h-5 text-yellow-500 mr-2" />
-              Ranking da Comunidade
+              Community Ranking
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -357,7 +358,7 @@ export default function ProgressPage() {
             </div>
             <div className="mt-4 pt-3 border-t border-gray-200">
               <p className="text-center text-sm text-gray-600">
-                Você está na posição #{userProgress.ranking} de 1.247 manifestadores
+                You're ranked #{userProgress.ranking} out of 1,247 manifestors
               </p>
             </div>
           </CardContent>
@@ -367,7 +368,7 @@ export default function ProgressPage() {
         <div>
           <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
             <Award className="w-6 h-6 text-purple-500 mr-2" />
-            Conquistas de Abundância
+            Abundance Achievements
           </h2>
 
           <div className="space-y-3">
@@ -414,7 +415,7 @@ export default function ProgressPage() {
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center text-lg">
               <Target className="w-5 h-5 text-blue-500 mr-2" />
-              Próximas Conquistas
+              Next Achievements
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -441,10 +442,10 @@ export default function ProgressPage() {
             <div className="text-center">
               <div className="text-3xl mb-2">🌟</div>
               <p className="text-violet-800 font-medium mb-2">
-                &quot;Cada nível conquistado é uma manifestação de sua abundância interior&quot;
+                &quot;Each level conquered is a manifestation of your inner abundance&quot;
               </p>
               <p className="text-sm text-violet-600">
-                Continue sua jornada de prosperidade consciente! 💰✨
+                Continue nurturing your conscious wealth journey! 💰✨
               </p>
             </div>
           </CardContent>

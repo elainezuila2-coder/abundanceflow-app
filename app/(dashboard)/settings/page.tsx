@@ -40,7 +40,7 @@ export default function SettingsPage() {
         setRendaData(JSON.parse(savedData));
       }
 
-      // Carregar preferências salvas
+      // Load saved preferences
       const savedPrefs = localStorage.getItem('fluxoAbundanciaPrefs');
       if (savedPrefs) {
         const prefs = JSON.parse(savedPrefs);
@@ -57,7 +57,7 @@ export default function SettingsPage() {
     setDarkMode(newDarkMode);
     document.documentElement.classList.toggle('dark');
 
-    // Salvar preferência
+    // Save preference
     const prefs = JSON.parse(localStorage.getItem('fluxoAbundanciaPrefs') || '{}');
     prefs.darkMode = newDarkMode;
     localStorage.setItem('fluxoAbundanciaPrefs', JSON.stringify(prefs));
@@ -72,20 +72,20 @@ export default function SettingsPage() {
     };
     localStorage.setItem('fluxoAbundanciaPrefs', JSON.stringify(prefs));
 
-    // Mostrar feedback visual
+    // Show visual feedback
     const button = document.getElementById('save-btn');
     if (button) {
-      button.innerHTML = '<span class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Salvo!</span>';
+      button.innerHTML = '<span class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Saved!</span>';
       setTimeout(() => {
-        button.innerHTML = '<span class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Salvar Preferências</span>';
+        button.innerHTML = '<span class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Save Preferences</span>';
       }, 2000);
     }
   };
 
   const formatarMoeda = (valor: number) => {
-    return new Intl.NumberFormat('pt-BR', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'BRL'
+      currency: 'USD'
     }).format(valor);
   };
 
@@ -96,19 +96,19 @@ export default function SettingsPage() {
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">⚙️</div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
-            Configurações
+            Settings
           </h1>
           <p className="text-sm text-muted-foreground">
-            Gerencie suas preferências
+            Manage your preferences
           </p>
         </div>
 
-        {/* Perfil */}
+        {/* Profile */}
         <Card className="mb-6 bg-gradient-to-r from-purple-50 to-violet-100 border-purple-300">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center text-lg">
               <User className="w-5 h-5 text-purple-600 mr-2" />
-              Seu Perfil de Abundância
+              Your Abundance Profile
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -116,17 +116,17 @@ export default function SettingsPage() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-400 to-violet-600 flex items-center justify-center mx-auto mb-3">
                 <Star className="w-8 h-8 text-white" />
               </div>
-              <p className="font-medium text-gray-900">Manifestador em Jornada</p>
+              <p className="font-medium text-gray-900">Manifestor in Progress</p>
               <p className="text-sm text-gray-600">
-                {rendaData ? `Renda mensal: ${formatarMoeda(rendaData.total)}` : 'Configure sua renda para começar'}
+                {rendaData ? `Monthly income: ${formatarMoeda(rendaData.total)}` : 'Set up your income to begin'}
               </p>
             </div>
           </CardContent>
         </Card>
 
-        {/* Configurações */}
+        {/* Settings */}
         <div className="space-y-4">
-          {/* Modo Escuro */}
+          {/* Dark Mode */}
           <Card className="bg-white border-gray-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
@@ -137,8 +137,8 @@ export default function SettingsPage() {
                     <Sun className="w-5 h-5 text-amber-600" />
                   )}
                   <div>
-                    <p className="font-medium">Modo Escuro</p>
-                    <p className="text-sm text-gray-600">Interface para noites de manifestação</p>
+                    <p className="font-medium">Dark Mode</p>
+                    <p className="text-sm text-gray-600">Interface for manifestation nights</p>
                   </div>
                 </div>
                 <button
@@ -157,15 +157,15 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Notificações */}
+          {/* Notifications */}
           <Card className="bg-white border-gray-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Bell className="w-5 h-5 text-emerald-600" />
                   <div>
-                    <p className="font-medium">Notificações de Abundância</p>
-                    <p className="text-sm text-gray-600">Lembretes diários de prosperidade</p>
+                    <p className="font-medium">Abundance Notifications</p>
+                    <p className="text-sm text-gray-600">Daily prosperity reminders</p>
                   </div>
                 </div>
                 <button
@@ -184,15 +184,15 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Lembretes de Gratidão */}
+          {/* Gratitude Reminders */}
           <Card className="bg-white border-gray-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Heart className="w-5 h-5 text-pink-600" />
                   <div>
-                    <p className="font-medium">Lembretes de Gratidão</p>
-                    <p className="text-sm text-gray-600">Prática diária de apreciação financeira</p>
+                    <p className="font-medium">Gratitude Reminders</p>
+                    <p className="text-sm text-gray-600">Daily practice of financial appreciation</p>
                   </div>
                 </div>
                 <button
@@ -211,15 +211,15 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Meta Diária de Economia */}
+          {/* Daily Savings Goal */}
           <Card className="bg-white border-gray-200">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <Target className="w-5 h-5 text-amber-600" />
                   <div>
-                    <p className="font-medium">Meta Diária de Economia</p>
-                    <p className="text-sm text-gray-600">Quanto guardar por dia</p>
+                    <p className="font-medium">Daily Savings Goal</p>
+                    <p className="text-sm text-gray-600">How much to save per day</p>
                   </div>
                 </div>
               </div>
@@ -248,56 +248,56 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Sobre o App */}
+          {/* About the App */}
           <Card className="bg-gradient-to-r from-violet-50 to-purple-50 border-violet-200">
             <CardContent className="p-6">
               <div className="text-center">
                 <div className="text-4xl mb-3">🌟</div>
                 <h3 className="font-bold text-lg text-violet-900 mb-2">
-                  Sobre o Fluxo de Abundância
+                  About Abundance Flow
                 </h3>
                 <p className="text-violet-700 mb-4">
-                  Seu companheiro na jornada de manifestação financeira através da Lei da Atração.
+                  Your companion on the journey of financial manifestation through the Law of Attraction.
                 </p>
                 <div className="flex justify-center gap-4 text-sm">
                   <Badge variant="outline" className="border-violet-300 text-violet-700">
-                    Método 50/30/20
+                    50/30/20 Method
                   </Badge>
                   <Badge variant="outline" className="border-violet-300 text-violet-700">
-                    Lei da Atração
+                    Law of Attraction
                   </Badge>
                   <Badge variant="outline" className="border-violet-300 text-violet-700">
-                    Gratidão Financeira
+                    Financial Gratitude
                   </Badge>
                 </div>
                 <p className="text-xs text-violet-600 mt-3">
-                  Versão 1.0.0 - Pé no chão, manifestando prosperidade
+                  Version 1.0.0 - Grounded, manifesting prosperity
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Botão Salvar */}
+          {/* Save Button */}
           <Button
             id="save-btn"
             onClick={salvarPreferencias}
             className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-medium py-3"
           >
             <Check className="w-4 h-4 mr-2" />
-            Salvar Preferências
+            Save Preferences
           </Button>
         </div>
 
-        {/* Mensagem Motivacional */}
+        {/* Motivational Message */}
         <Card className="mt-6 bg-gradient-to-r from-emerald-50 to-green-50 border-emerald-200">
           <CardContent className="pt-6">
             <div className="text-center">
               <div className="text-3xl mb-2">💫</div>
               <p className="text-emerald-800 font-medium">
-                "Suas configurações são uma extensão da sua energia de abundância"
+                "Your settings are an extension of your abundance energy"
               </p>
               <p className="text-sm text-emerald-600 mt-2">
-                Cada ajuste é um passo na direção da prosperidade! ✨
+                Every adjustment is a step towards prosperity! ✨
               </p>
             </div>
           </CardContent>

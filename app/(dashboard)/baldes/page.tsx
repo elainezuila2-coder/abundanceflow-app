@@ -63,10 +63,10 @@ export default function BaldesPage() {
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">🪣</div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
-            Baldes da Prosperidade
+            Your Prosperity Buckets
           </h1>
           <p className="text-gray-600">
-            Sua energia financeira manifestada em três fluxos de abundância
+            Your energy flows naturally when you honor all aspects of wealth manifestation
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function BaldesPage() {
         <Card className="mb-6 bg-gradient-to-r from-amber-100 to-emerald-100 border-amber-200">
           <CardHeader className="pb-3">
             <CardTitle className="text-center text-lg text-gray-800">
-              💰 Renda Total Mensal
+              💰 Monthly Income Total
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
@@ -83,7 +83,7 @@ export default function BaldesPage() {
                 {formatarMoeda(rendaData.total)}
               </div>
               <p className="text-sm text-gray-600">
-                Energia financeira pronta para se manifestar ✨
+                Energy ready to manifest your abundance ✨
               </p>
             </div>
           </CardContent>
@@ -99,9 +99,9 @@ export default function BaldesPage() {
                   <DollarSign className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-bold text-amber-800">Essenciais</div>
+                  <div className="font-bold text-amber-800">Essentials</div>
                   <Badge variant="outline" className="text-xs border-amber-300 text-amber-700">
-                    50% da renda
+                    50% of income
                   </Badge>
                 </div>
               </CardTitle>
@@ -111,7 +111,7 @@ export default function BaldesPage() {
                 {formatarMoeda(rendaData.essenciais)}
               </div>
               <p className="text-sm text-amber-700">
-                🌱 Base sólida para sua prosperidade. Investa nesta energia fundamental.
+                🌱 Solid foundation for your prosperity. Invest in this essential energy.
               </p>
             </CardContent>
           </Card>
@@ -124,9 +124,9 @@ export default function BaldesPage() {
                   <Heart className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-bold text-purple-800">Prazeres</div>
+                  <div className="font-bold text-purple-800">Joy & Pleasure</div>
                   <Badge variant="outline" className="text-xs border-purple-300 text-purple-700">
-                    30% da renda
+                    30% of income
                   </Badge>
                 </div>
               </CardTitle>
@@ -136,7 +136,7 @@ export default function BaldesPage() {
                 {formatarMoeda(rendaData.prazeres)}
               </div>
               <p className="text-sm text-purple-700">
-                ✨ Alegria espiritual e bem-estar. Nutra sua energia criativa e amorosa.
+                ✨ Spiritual joy and well-being. Nourish your creative and loving energy.
               </p>
             </CardContent>
           </Card>
@@ -149,9 +149,9 @@ export default function BaldesPage() {
                   <Target className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-bold text-emerald-800">Abundância</div>
+                  <div className="font-bold text-emerald-800">Abundance & Growth</div>
                   <Badge variant="outline" className="text-xs border-emerald-300 text-emerald-700">
-                    20% da renda
+                    20% of income
                   </Badge>
                 </div>
               </CardTitle>
@@ -161,7 +161,7 @@ export default function BaldesPage() {
                 {formatarMoeda(rendaData.abundancia)}
               </div>
               <p className="text-sm text-emerald-700">
-                🌟 Manifestação infinita. Invista, guarde e multiplique sua prosperidade.
+                🌟 Infinite manifestation. Save, invest, and multiply your prosperity.
               </p>
             </CardContent>
           </Card>
@@ -173,7 +173,7 @@ export default function BaldesPage() {
             <div className="text-center">
               <div className="text-3xl mb-2">🌊</div>
               <p className="text-violet-800 font-medium">
-                &quot;A abundância flui naturalmente quando você honra todos os aspectos da prosperidade&quot;
+                &quot;Abundance flows naturally when you honor all aspects of wealth manifestation&quot;
               </p>
             </div>
           </CardContent>

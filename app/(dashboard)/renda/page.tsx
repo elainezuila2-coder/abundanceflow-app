@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { DollarSign, Sparkles } from "lucide-react"
+import { DollarSign, Sparkles, Loader2 } from "lucide-react"
 
 export default function RendaPage() {
   const [rendaFixa, setRendaFixa] = useState("")
@@ -79,12 +79,12 @@ export default function RendaPage() {
             <DollarSign className="w-10 h-10 text-white" />
           </div>
           
-          <h1 className="text-2xl font-bold text-emerald-800 dark:text-emerald-200 mb-2">
-            Cadastro de Renda
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-4">
+            Set Up Your Income Flow
           </h1>
           
-          <p className="text-emerald-600 dark:text-emerald-300">
-            Informe sua renda para ativar os baldes da abundância
+          <p className="text-gray-600 mb-8">
+            Tell us about your monthly income so we can create your personalized abundance buckets
           </p>
         </div>
 

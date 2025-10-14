@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ArrowRight, Check, Star, Download, BookOpen, Music, Lightbulb, Gift, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Star, Download, BookOpen, Music, Lightbulb, Gift, Sparkles, Smartphone } from 'lucide-react'
 
 function EntregaContent() {
   return (
@@ -13,11 +13,11 @@ function EntregaContent() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">🎉</div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
-            Bem-vindo ao Seu Fluxo de Abundância!
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-4">
+            Welcome to Your Abundance Journey!
           </h1>
-          <p className="text-gray-600">
-            Sua jornada de transformação financeira começa agora 🌟
+          <p className="text-gray-600 mb-8">
+            Your Flow of Abundance membership is now active. Here's everything you need to start manifesting wealth consciously.
           </p>
         </div>
 

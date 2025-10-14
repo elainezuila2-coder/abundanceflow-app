@@ -7,115 +7,104 @@ import {
   Square,
   RotateCcw,
   Timer,
-  Coffee,
-  Target,
+  Heart,
+  Sparkles,
   Volume2,
   VolumeX,
+  Moon,
+  Sun,
+  Waves,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/lib/auth-context";
-import { usePomodoroSessions } from "@/hooks/use-pomodoro-sessions";
-import { useUserStats } from "@/hooks/use-user-stats";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-type SessionType = "work" | "shortBreak" | "longBreak";
+type MeditationType = "abundance" | "gratitude" | "manifestation" | "breath";
 
-interface SessionConfig {
-  work: number;
-  shortBreak: number;
-  longBreak: number;
+interface MeditationConfig {
+  abundance: number;
+  gratitude: number;
+  manifestation: number;
+  breath: number;
 }
 
-interface SessionInfo {
+interface MeditationInfo {
   title: string;
   subtitle: string;
   color: string;
   bgColor: string;
   icon: React.ComponentType<{ className?: string }>;
+  description: string;
 }
 
-interface SessionData {
-  type: SessionType;
-  duration: number;
-  completed: boolean;
-  startedAt: Date;
-  completedAt: Date;
-}
+const Meditation: React.FC = () => {
+  const [timeLeft, setTimeLeft] = useState<number>(10 * 60); // 10 minutes default
+  const [isRunning, setIsRunning] = useState<boolean>(false);
+  const [currentMeditation, setCurrentMeditation] = useState<MeditationType>("abundance");
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [breathPhase, setBreathPhase] = useState<"inhale" | "hold" | "exhale">("inhale");
+  const [breathCycle, setBreathCycle] = useState<number>(0);
 
-const Pomodoro: React.FC = () => {
-  const { user } = useAuth();
-  const { todayPomodoros, addSession } = usePomodoroSessions();
-  const { userStats } = useUserStats();
-
-  // Get preferences from user stats
-  const pomodoroLength = userStats.preferences?.pomodoroLength || 25;
-  const shortBreakLength = userStats.preferences?.shortBreak || 5;
-  const longBreakLength = userStats.preferences?.longBreak || 15;
-  const soundEnabled = userStats.preferences?.soundEnabled ?? true;
-
-  // Session configurations (in minutes)
-  const sessionConfig: SessionConfig = {
-    work: pomodoroLength,
-    shortBreak: shortBreakLength,
-    longBreak: longBreakLength,
+  // Meditation configurations (in minutes)
+  const meditationConfig: MeditationConfig = {
+    abundance: 15,
+    gratitude: 10,
+    manifestation: 12,
+    breath: 5,
   };
 
-  // Timer states
-  const [timeLeft, setTimeLeft] = useState<number>(pomodoroLength * 60);
-  const [isRunning, setIsRunning] = useState<boolean>(false);
-  const [currentSession, setCurrentSession] = useState<SessionType>("work");
-  const [sessionCount, setSessionCount] = useState<number>(0);
-  const [currentSessionStartTime, setCurrentSessionStartTime] = useState<Date | null>(null);
-
-  // Update timer when session config changes and timer is not running
+  // Update timer when meditation changes and timer is not running
   useEffect(() => {
     if (!isRunning) {
-      const newTime = sessionConfig[currentSession] * 60;
+      const newTime = meditationConfig[currentMeditation] * 60;
       setTimeLeft(newTime);
     }
-  }, [
-    pomodoroLength,
-    shortBreakLength,
-    longBreakLength,
-    currentSession,
-    isRunning,
-    sessionConfig,
-  ]);
+  }, [currentMeditation, isRunning, meditationConfig]);
 
-  // Start/Stop timer
-  const toggleTimer = useCallback(() => {
-    if (!isRunning) {
-      // Starting timer
-      setCurrentSessionStartTime(new Date());
+  // Breathing animation for breath meditation
+  useEffect(() => {
+    if (isRunning && currentMeditation === "breath") {
+      const interval = setInterval(() => {
+        setBreathCycle(prev => prev + 1);
+      }, 4000); // 4 seconds per breath cycle
+
+      return () => clearInterval(interval);
     }
+  }, [isRunning, currentMeditation]);
+
+  // Update breath phase based on cycle
+  useEffect(() => {
+    if (currentMeditation === "breath") {
+      const phase = breathCycle % 4;
+      if (phase === 0) setBreathPhase("inhale");
+      else if (phase === 1) setBreathPhase("hold");
+      else if (phase === 2) setBreathPhase("exhale");
+      else setBreathPhase("hold");
+    }
+  }, [breathCycle, currentMeditation]);
+
+  // Start/Stop meditation
+  const toggleMeditation = useCallback(() => {
     setIsRunning(!isRunning);
   }, [isRunning]);
 
-  // Reset timer
-  const resetTimer = useCallback(() => {
+  // Reset meditation
+  const resetMeditation = useCallback(() => {
     setIsRunning(false);
-    setTimeLeft(sessionConfig[currentSession] * 60);
-    setCurrentSessionStartTime(null);
-  }, [currentSession, sessionConfig]);
+    setTimeLeft(meditationConfig[currentMeditation] * 60);
+    setBreathCycle(0);
+    setBreathPhase("inhale");
+  }, [currentMeditation, meditationConfig]);
 
-  // Skip to next session
-  const skipSession = useCallback(() => {
+  // Skip to next meditation
+  const skipMeditation = useCallback(() => {
+    const meditations: MeditationType[] = ["abundance", "gratitude", "manifestation", "breath"];
+    const currentIndex = meditations.indexOf(currentMeditation);
+    const nextIndex = (currentIndex + 1) % meditations.length;
+    setCurrentMeditation(meditations[nextIndex]);
     setIsRunning(false);
-
-    let nextSession: SessionType = "work";
-    let newSessionCount = sessionCount;
-
-    if (currentSession === "work") {
-      newSessionCount = sessionCount + 1;
-      // Every 4 work sessions, long break
-      nextSession = newSessionCount % 4 === 0 ? "longBreak" : "shortBreak";
-    } else {
-      nextSession = "work";
-    }
-
-    setCurrentSession(nextSession);
-    setSessionCount(newSessionCount);
-    setTimeLeft(sessionConfig[nextSession] * 60);
-  }, [currentSession, sessionCount, sessionConfig]);
+    setBreathCycle(0);
+    setBreathPhase("inhale");
+  }, [currentMeditation]);
 
   // Format time display
   const formatTime = (seconds: number): string => {
@@ -126,58 +115,56 @@ const Pomodoro: React.FC = () => {
       .padStart(2, "0")}`;
   };
 
-  // Get session info
-  const getSessionInfo = (): SessionInfo => {
-    switch (currentSession) {
-      case "work":
+  // Get meditation info
+  const getMeditationInfo = (): MeditationInfo => {
+    switch (currentMeditation) {
+      case "abundance":
         return {
-          title: "Foco & Trabalho",
-          subtitle: "Hora de ser produtivo!",
-          color: "text-blue-600 dark:text-blue-500",
-          bgColor: "bg-blue-50 dark:bg-card dark:border",
-          icon: Target,
+          title: "Abundance Flow",
+          subtitle: "Connect with the infinite flow of prosperity",
+          color: "text-amber-600 dark:text-amber-500",
+          bgColor: "bg-amber-50 dark:bg-card dark:border",
+          icon: Sparkles,
+          description: "Visualize golden light flowing through you, attracting wealth and opportunities."
         };
-      case "shortBreak":
+      case "gratitude":
         return {
-          title: "Pausa Curta",
-          subtitle: "Relaxe um pouco",
-          color: "text-green-600 dark:text-green-500",
-          bgColor: "bg-green-50 dark:bg-card dark:border",
-          icon: Coffee,
+          title: "Gratitude Practice",
+          subtitle: "Cultivate thankfulness for what you have",
+          color: "text-emerald-600 dark:text-emerald-500",
+          bgColor: "bg-emerald-50 dark:bg-card dark:border",
+          icon: Heart,
+          description: "Express gratitude for your current blessings and watch more flow to you."
         };
-      case "longBreak":
+      case "manifestation":
         return {
-          title: "Pausa Longa",
-          subtitle: "Descanse bem!",
+          title: "Manifestation",
+          subtitle: "Align your energy with your desires",
           color: "text-purple-600 dark:text-purple-500",
           bgColor: "bg-purple-50 dark:bg-card dark:border",
-          icon: Coffee,
+          icon: Moon,
+          description: "Focus your intention and believe that what you want is already yours."
+        };
+      case "breath":
+        return {
+          title: "Breath Awareness",
+          subtitle: "Find peace in the present moment",
+          color: "text-blue-600 dark:text-blue-500",
+          bgColor: "bg-blue-50 dark:bg-card dark:border",
+          icon: Waves,
+          description: "Use conscious breathing to center yourself and manifest from a place of calm."
         };
       default:
         return {
-          title: "Pomodoro",
+          title: "Meditation",
           subtitle: "",
           color: "text-gray-600 dark:text-muted-foreground",
           bgColor: "bg-gray-50 dark:bg-card dark:border",
           icon: Timer,
+          description: ""
         };
     }
   };
-
-  // Handle session completion
-  const handleSessionComplete = useCallback(async () => {
-    if (!currentSessionStartTime) return;
-
-    const sessionData: SessionData = {
-      type: currentSession,
-      duration: sessionConfig[currentSession] * 60, // in seconds
-      completed: true,
-      startedAt: currentSessionStartTime,
-      completedAt: new Date(),
-    };
-
-    await addSession(sessionData);
-  }, [currentSession, currentSessionStartTime, sessionConfig, addSession]);
 
   // Timer countdown effect
   useEffect(() => {
@@ -188,12 +175,7 @@ const Pomodoro: React.FC = () => {
         setTimeLeft((prevTime) => {
           if (prevTime <= 1) {
             setIsRunning(false);
-            // Session completed - save to database
-            handleSessionComplete();
-            // Auto skip to next session
-            setTimeout(() => {
-              skipSession();
-            }, 1000);
+            // Meditation completed
             return 0;
           }
           return prevTime - 1;
@@ -202,12 +184,12 @@ const Pomodoro: React.FC = () => {
     }
 
     return () => clearInterval(interval);
-  }, [isRunning, timeLeft, skipSession, handleSessionComplete]);
+  }, [isRunning, timeLeft]);
 
-  const sessionInfo = getSessionInfo();
+  const meditationInfo = getMeditationInfo();
   const progress =
-    ((sessionConfig[currentSession] * 60 - timeLeft) /
-      (sessionConfig[currentSession] * 60)) *
+    ((meditationConfig[currentMeditation] * 60 - timeLeft) /
+      (meditationConfig[currentMeditation] * 60)) *
     100;
 
   return (
@@ -215,108 +197,131 @@ const Pomodoro: React.FC = () => {
       {/* Header */}
       <div className="border-b bg-card px-4 py-4">
         <div className="max-w-md mx-auto">
-          <h1 className="text-lg font-semibold">Técnica Pomodoro</h1>
+          <h1 className="text-lg font-semibold">Abundance Meditation</h1>
           <p className="text-sm text-muted-foreground">
-            Sessão {Math.floor(sessionCount / 2) + 1} • Ciclo {sessionCount + 1}
+            Connect with your highest self and manifest prosperity
           </p>
         </div>
       </div>
 
-      {/* Main Timer */}
+      {/* Main Meditation */}
       <div className="max-w-md mx-auto p-6">
-        {/* Session Info */}
-        <div
-          className={
-            currentSession === "work"
-              ? "bg-blue-50 dark:bg-card/95 dark:border rounded-3xl p-8 mb-8 text-center"
-              : currentSession === "shortBreak"
-              ? "bg-green-50 dark:bg-card dark:border rounded-3xl p-8 mb-8 text-center"
-              : currentSession === "longBreak"
-              ? "bg-purple-50 dark:bg-card dark:border rounded-3xl p-8 mb-8 text-center"
-              : "bg-gray-50 dark:bg-card dark:border rounded-3xl p-8 mb-8 text-center"
-          }
-        >
-          <div className="flex justify-center mb-4">
-            <sessionInfo.icon className={`h-12 w-12 ${
-              currentSession === "work"
-                ? "text-blue-600 dark:text-blue-500"
-                : currentSession === "shortBreak"
-                ? "text-green-600 dark:text-green-500"
-                : currentSession === "longBreak"
-                ? "text-purple-600 dark:text-purple-500"
-                : "text-gray-600 dark:text-muted-foreground"
-            }`} />
-          </div>
-
-          <h2 className={`text-2xl font-bold ${
-            currentSession === "work"
-              ? "text-blue-600 dark:text-blue-500"
-              : currentSession === "shortBreak"
-              ? "text-green-600 dark:text-green-500"
-              : currentSession === "longBreak"
-              ? "text-purple-600 dark:text-purple-500"
-              : "text-gray-600 dark:text-muted-foreground"
-          } mb-2`}>
-            {sessionInfo.title}
-          </h2>
-          <p className="text-muted-foreground text-sm mb-6">
-            {sessionInfo.subtitle}
-          </p>
-
-          {/* Circular Progress */}
-          <div className="relative w-48 h-48 mx-auto mb-6">
-            <svg
-              className="w-full h-full transform -rotate-90"
-              viewBox="0 0 100 100"
+        {/* Meditation Selector */}
+        <div className="grid grid-cols-2 gap-3 mb-6">
+          {[
+            { type: "abundance", label: "Abundance", emoji: "✨" },
+            { type: "gratitude", label: "Gratitude", emoji: "🙏" },
+            { type: "manifestation", label: "Manifest", emoji: "🌙" },
+            { type: "breath", label: "Breath", emoji: "🌊" },
+          ].map((med) => (
+            <Button
+              key={med.type}
+              onClick={() => {
+                setCurrentMeditation(med.type as MeditationType);
+                setIsRunning(false);
+                setBreathCycle(0);
+                setBreathPhase("inhale");
+              }}
+              variant={currentMeditation === med.type ? "default" : "outline"}
+              size="sm"
+              className="flex flex-col items-center gap-1 h-auto py-3"
             >
-              <circle
-                cx="50"
-                cy="50"
-                r="45"
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="none"
-                className="text-gray-200 dark:text-muted"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="45"
-                stroke="currentColor"
-                strokeWidth="3"
-                fill="none"
-                strokeDasharray={`${2 * Math.PI * 45}`}
-                strokeDashoffset={`${2 * Math.PI * 45 * (1 - progress / 100)}`}
-                className={sessionInfo.color.replace("text-", "text-")}
-                strokeLinecap="round"
-              />
-            </svg>
+              <span className="text-lg">{med.emoji}</span>
+              <span className="text-xs">{med.label}</span>
+            </Button>
+          ))}
+        </div>
 
-            {/* Time Display */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-4xl font-mono font-bold text-foreground mb-1">
-                  {formatTime(timeLeft)}
+        {/* Meditation Info */}
+        <Card className={`${meditationInfo.bgColor} rounded-3xl p-6 mb-6`}>
+          <CardContent className="p-0 text-center">
+            <div className="flex justify-center mb-4">
+              <meditationInfo.icon className={`h-12 w-12 ${meditationInfo.color}`} />
+            </div>
+
+            <h2 className={`text-2xl font-bold ${meditationInfo.color} mb-2`}>
+              {meditationInfo.title}
+            </h2>
+            <p className="text-muted-foreground text-sm mb-4">
+              {meditationInfo.subtitle}
+            </p>
+            <p className="text-sm text-muted-foreground mb-6">
+              {meditationInfo.description}
+            </p>
+
+            {/* Special breathing visualization for breath meditation */}
+            {currentMeditation === "breath" && (
+              <div className="mb-6">
+                <div className={`text-6xl mb-4 transition-all duration-2000 ${
+                  breathPhase === "inhale" ? "scale-125 text-blue-500" :
+                  breathPhase === "exhale" ? "scale-75 text-blue-300" :
+                  "scale-100 text-blue-400"
+                }`}>
+                  {breathPhase === "inhale" ? "🫁" : breathPhase === "exhale" ? "🫁" : "⏸️"}
                 </div>
-                <div className="text-xs text-muted-foreground uppercase tracking-wide">
-                  {currentSession === "work" ? "TRABALHO" : "PAUSA"}
+                <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                  {breathPhase === "inhale" ? "Breathe In..." :
+                   breathPhase === "hold" ? "Hold..." :
+                   "Breathe Out..."}
+                </p>
+              </div>
+            )}
+
+            {/* Circular Progress */}
+            <div className="relative w-48 h-48 mx-auto mb-6">
+              <svg
+                className="w-full h-full transform -rotate-90"
+                viewBox="0 0 100 100"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                  className="text-gray-200 dark:text-muted"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeDasharray={`${2 * Math.PI * 45}`}
+                  strokeDashoffset={`${2 * Math.PI * 45 * (1 - progress / 100)}`}
+                  className={meditationInfo.color.replace("text-", "text-")}
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {/* Time Display */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <div className="text-4xl font-mono font-bold text-foreground mb-1">
+                    {formatTime(timeLeft)}
+                  </div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-wide">
+                    {currentMeditation === "breath" ? "BREATH" : "MEDITATE"}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         {/* Controls */}
         <div className="space-y-4">
           {/* Main Control */}
           <div className="flex justify-center">
             <Button
-              onClick={toggleTimer}
+              onClick={toggleMeditation}
               size="lg"
               className={`w-20 h-20 rounded-full ${
                 isRunning
                   ? "bg-red-500 hover:bg-red-600"
-                  : "bg-blue-500 hover:bg-blue-600"
+                  : "bg-amber-500 hover:bg-amber-600"
               }`}
             >
               {isRunning ? (
@@ -330,7 +335,7 @@ const Pomodoro: React.FC = () => {
           {/* Secondary Controls */}
           <div className="flex justify-center gap-4">
             <Button
-              onClick={resetTimer}
+              onClick={resetMeditation}
               variant="outline"
               size="sm"
               className="flex items-center gap-2"
@@ -340,23 +345,20 @@ const Pomodoro: React.FC = () => {
             </Button>
 
             <Button
-              onClick={skipSession}
+              onClick={skipMeditation}
               variant="outline"
               size="sm"
               className="flex items-center gap-2"
             >
               <Square className="h-4 w-4" />
-              Pular
+              Next
             </Button>
 
             <Button
-              onClick={() => {
-                // This would update user preferences in real implementation
-                console.log("Toggle sound:", !soundEnabled);
-              }}
+              onClick={() => setSoundEnabled(!soundEnabled)}
               variant="outline"
               size="sm"
-              className={soundEnabled ? "text-blue-600 dark:text-primary" : "text-gray-400 dark:text-muted-foreground"}
+              className={soundEnabled ? "text-amber-600 dark:text-primary" : "text-gray-400 dark:text-muted-foreground"}
             >
               {soundEnabled ? (
                 <Volume2 className="h-4 w-4" />
@@ -369,37 +371,53 @@ const Pomodoro: React.FC = () => {
 
         {/* Stats */}
         <div className="mt-8 grid grid-cols-2 gap-4">
-          <div className="bg-card rounded-lg border p-4 text-center">
-            <div className="text-2xl font-bold text-blue-600 dark:text-primary">
-              {todayPomodoros}
+          <Card className="p-4 text-center">
+            <div className="text-2xl font-bold text-amber-600 dark:text-primary">
+              15
             </div>
-            <div className="text-xs text-muted-foreground">Pomodoros Hoje</div>
-          </div>
+            <div className="text-xs text-muted-foreground">Sessions Today</div>
+          </Card>
 
-          <div className="bg-card rounded-lg border p-4 text-center">
-            <div className="text-2xl font-bold text-green-600 dark:text-green-500">
-              {sessionCount % 4}
+          <Card className="p-4 text-center">
+            <div className="text-2xl font-bold text-emerald-600 dark:text-green-500">
+              7
             </div>
-            <div className="text-xs text-muted-foreground">Até Pausa Longa</div>
-          </div>
+            <div className="text-xs text-muted-foreground">Days Streak</div>
+          </Card>
         </div>
 
-        {/* Next Session Preview */}
-        <div className="mt-6 bg-muted/30 rounded-lg p-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            Próxima sessão:{" "}
-            <span className="font-medium">
-              {currentSession === "work"
-                ? (sessionCount + 1) % 4 === 0
-                  ? `Pausa Longa (${longBreakLength}min)`
-                  : `Pausa Curta (${shortBreakLength}min)`
-                : `Foco & Trabalho (${pomodoroLength}min)`}
-            </span>
-          </p>
-        </div>
+        {/* Next Meditation Preview */}
+        <Card className="mt-6 p-4">
+          <CardContent className="p-0 text-center">
+            <p className="text-sm text-muted-foreground">
+              Next meditation:{" "}
+              <span className="font-medium">
+                {currentMeditation === "abundance" ? "Gratitude Practice" :
+                 currentMeditation === "gratitude" ? "Manifestation" :
+                 currentMeditation === "manifestation" ? "Breath Awareness" :
+                 "Abundance Flow"}
+              </span>
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Motivational Quote */}
+        <Card className="mt-6 bg-gradient-to-r from-violet-50 to-purple-50 border-violet-200">
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <div className="text-3xl mb-2">💫</div>
+              <p className="text-violet-800 font-medium">
+                "Your breath is the bridge between your thoughts and your manifestations"
+              </p>
+              <p className="text-sm text-violet-600 mt-2">
+                Breathe deeply and watch your dreams unfold ✨
+              </p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
 };
 
-export default Pomodoro;
+export default Meditation;

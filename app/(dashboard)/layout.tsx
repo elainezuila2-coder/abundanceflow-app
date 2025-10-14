@@ -8,13 +8,13 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-amber-50 to-stone-100 dark:from-stone-900 dark:to-amber-950">
-      {/* Header com Logo */}
+      {/* Header with Logo */}
       <header className="sticky top-0 z-40 border-b bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-center">
             <Image 
               src="/logo.svg" 
-              alt="Fluxo de Abundância" 
+              alt="Abundance Flow" 
               width={200} 
               height={60}
               priority
