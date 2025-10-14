@@ -173,7 +173,7 @@ export default function BaldesPage() {
             <div className="text-center">
               <div className="text-3xl mb-2">🌊</div>
               <p className="text-violet-800 font-medium">
-                "A abundância flui naturalmente quando você honra todos os aspectos da prosperidade"
+                &quot;A abundância flui naturalmente quando você honra todos os aspectos da prosperidade&quot;
               </p>
             </div>
           </CardContent>

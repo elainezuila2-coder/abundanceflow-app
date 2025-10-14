@@ -508,7 +508,7 @@ export default function MetasPage() {
             <div className="text-center">
               <div className="text-3xl mb-2">💫</div>
               <p className="text-pink-800 font-medium">
-                "Cada meta alcançada é uma manifestação da sua energia de abundância"
+                &quot;Cada pequena vitória financeira é um passo para sua abundância infinita&quot;
               </p>
               <p className="text-sm text-pink-600 mt-2">
                 Continue criando e conquistando! ✨

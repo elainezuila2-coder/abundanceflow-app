@@ -11,15 +11,11 @@ import {
   Flame,
   Target,
   Award,
-  TrendingUp,
   Users,
   Sparkles,
   Shield,
   Gem,
-  Diamond,
-  Coins,
-  Heart,
-  Zap
+  Diamond
 } from 'lucide-react';
 
 interface UserProgress {

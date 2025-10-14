@@ -98,8 +98,8 @@ export default function SettingsPage() {
           <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-2">
             Configurações
           </h1>
-          <p className="text-gray-600">
-            Personalize sua experiência de abundância
+          <p className="text-sm text-muted-foreground">
+            Gerencie suas preferências
           </p>
         </div>
 
