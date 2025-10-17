@@ -35,9 +35,8 @@ export default function RendaPage() {
   const parseToNumber = (currencyString: string) => {
     return parseFloat(
       currencyString
-        .replace(/[R$\s]/g, "")
-        .replace(/\./g, "")
-        .replace(",", ".")
+        .replace(/[$,\s]/g, "")
+        .replace(/,/g, "")
     ) || 0
   }
 
@@ -59,6 +58,13 @@ export default function RendaPage() {
       essenciais,
       prazeres,
       abundancia,
+      // Também salvar com nomes em inglês para compatibilidade
+      fixedIncome: valorFixo,
+      variableIncome: valorVariavel,
+      totalIncome: rendaTotal,
+      essentials,
+      desires: prazeres,
+      abundance,
       dataAtualizacao: new Date().toISOString()
     }
 

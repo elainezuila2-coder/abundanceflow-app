@@ -16,7 +16,6 @@ import {
   Shield,
   Gem,
   Diamond,
-  Coins,
   Heart,
   Zap
 } from 'lucide-react';
@@ -41,7 +40,7 @@ interface Conquista {
   conquistada: boolean;
   cor: string;
   pontos: number;
-  categoria: 'financeira' | 'espiritual' | 'habito' | 'social';
+  categoria: 'financial' | 'spiritual' | 'habit' | 'social';
 }
 
 interface UsuarioRanking {
@@ -131,11 +130,11 @@ export default function ProgressPage() {
       id: 'primeira-economia',
       titulo: 'First Seed',
       descricao: 'Saved your first $5 of abundance',
-      icone: Coins,
+      icone: Star,
       conquistada: true,
       cor: 'text-yellow-500',
       pontos: 50,
-      categoria: 'financeira'
+      categoria: 'financial'
     },
     {
       id: 'streak-7',
@@ -145,7 +144,7 @@ export default function ProgressPage() {
       conquistada: true,
       cor: 'text-orange-500',
       pontos: 150,
-      categoria: 'habito'
+      categoria: 'habit'
     },
     {
       id: 'investidor-sabio',
@@ -155,7 +154,7 @@ export default function ProgressPage() {
       conquistada: false,
       cor: 'text-green-500',
       pontos: 200,
-      categoria: 'financeira'
+      categoria: 'financial'
     },
     {
       id: 'mestre-gratidao',
@@ -165,7 +164,7 @@ export default function ProgressPage() {
       conquistada: false,
       cor: 'text-pink-500',
       pontos: 250,
-      categoria: 'espiritual'
+      categoria: 'spiritual'
     },
     {
       id: 'mentor-prosperidade',
@@ -185,14 +184,14 @@ export default function ProgressPage() {
       conquistada: false,
       cor: 'text-purple-500',
       pontos: 500,
-      categoria: 'financeira'
+      categoria: 'financial'
     }
   ];
 
   // Ranking competitivo (simulado)
   const rankingUsuarios: UsuarioRanking[] = [
-    { nome: 'Você', nivel: userProgress.nivel, pontos: userProgress.pontos, avatar: '👤', conquistadoHoje: true },
-    { nome: 'Ana Silva', nivel: 5, pontos: 2100, avatar: '👩', conquistadoHoje: false },
+    { nome: 'You', nivel: userProgress.nivel, pontos: userProgress.pontos, avatar: '👤', conquistadoHoje: true },
+    { nome: 'Anna Silva', nivel: 5, pontos: 2100, avatar: '👩', conquistadoHoje: false },
     { nome: 'Carlos Santos', nivel: 4, pontos: 1850, avatar: '👨', conquistadoHoje: true },
     { nome: 'Marina Costa', nivel: 3, pontos: 1420, avatar: '👩‍💼', conquistadoHoje: false },
     { nome: 'Roberto Lima', nivel: 4, pontos: 1680, avatar: '👨‍💻', conquistadoHoje: true },
@@ -243,7 +242,7 @@ export default function ProgressPage() {
               <div className="text-center">
                 <div className="text-2xl mb-3">✨</div>
                 <h3 className="font-semibold text-violet-900 mb-2">
-                  Afirmação do Dia
+                  Daily Affirmation
                 </h3>
                 <p className="text-violet-800 font-medium mb-2">
                   "{afirmacaoDiaria.texto}"
@@ -272,8 +271,8 @@ export default function ProgressPage() {
           {/* Barra de Progresso do Nível */}
           <div className="mb-4">
             <div className="flex justify-between text-sm text-gray-600 mb-1">
-              <span>{userProgress.pontos} pontos</span>
-              <span>{userProgress.pontosProximoNivel} pontos</span>
+              <span>{userProgress.pontos} points</span>
+              <span>{userProgress.pontosProximoNivel} points</span>
             </div>
             <div className="bg-gray-200 rounded-full h-3">
               <div
@@ -282,7 +281,7 @@ export default function ProgressPage() {
               />
             </div>
             <p className="text-xs text-gray-500 mt-1">
-              {userProgress.pontosProximoNivel - userProgress.pontos} pontos para o próximo nível
+              {userProgress.pontosProximoNivel - userProgress.pontos} points to next level
             </p>
           </div>
         </div>
@@ -332,7 +331,7 @@ export default function ProgressPage() {
                 <div
                   key={index}
                   className={`flex items-center gap-3 p-3 rounded-lg ${
-                    usuario.nome === 'Você' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border border-yellow-200' : 'bg-gray-50'
+                    usuario.nome === 'You' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border border-yellow-200' : 'bg-gray-50'
                   }`}
                 >
                   <div className={`text-lg font-bold w-6 ${
@@ -344,11 +343,11 @@ export default function ProgressPage() {
                   </div>
                   <div className="text-xl">{usuario.avatar}</div>
                   <div className="flex-1">
-                    <p className={`font-medium ${usuario.nome === 'Você' ? 'text-yellow-900' : 'text-gray-900'}`}>
+                    <p className={`font-medium ${usuario.nome === 'You' ? 'text-yellow-900' : 'text-gray-900'}`}>
                       {usuario.nome}
                     </p>
                     <p className="text-xs text-gray-500">
-                      Nível {usuario.nivel} • {usuario.pontos} pontos
+                      Level {usuario.nivel} • {usuario.pontos} points
                     </p>
                   </div>
                   {usuario.conquistadoHoje && (

@@ -53,13 +53,13 @@ export default function HomePage() {
       const savedData = localStorage.getItem('rendaData')
       if (savedData) {
         const data = JSON.parse(savedData)
-        setTotalIncome(data.rendaTotal || 0)
+        setTotalIncome(data.rendaTotal || data.totalIncome || 0)
         
         // Usar os baldes já calculados na página de renda
         setBuckets({
-          essentials: data.essenciais || 0,
-          desires: data.prazeres || 0, 
-          abundance: data.abundancia || 0
+          essentials: data.essenciais || data.essentials || 0,
+          desires: data.prazeres || data.desires || 0, 
+          abundance: data.abundancia || data.abundance || 0
         })
       }
     }

@@ -43,106 +43,106 @@ export default function BonusPage() {
   const [selectedBonus, setSelectedBonus] = useState<string | null>(null);
   const [afirmacaoAtual, setAfirmacaoAtual] = useState(0);
 
-  // Afirmações do mini e-book (21 afirmações)
+  // E-book affirmations (21 prosperity affirmations)
   const afirmacoesEbook: Afirmacao[] = [
-    { id: '1', texto: 'Eu atraio abundância com naturalidade e alegria em minha vida.', categoria: 'Prosperidade Básica' },
-    { id: '2', texto: 'Cada real que entra em minha vida multiplica-se abundantemente.', categoria: 'Prosperidade Básica' },
-    { id: '3', texto: 'Eu sou grato(a) por cada oportunidade financeira que se manifesta.', categoria: 'Gratidão Financeira' },
-    { id: '4', texto: 'Eu tomo decisões financeiras inteligentes que geram prosperidade.', categoria: 'Ação Consciente' },
-    { id: '5', texto: 'Minha energia de abundância atrai mais prosperidade todos os dias.', categoria: 'Manifestação' },
-    { id: '6', texto: 'Eu celebro cada pequena vitória financeira com gratidão profunda.', categoria: 'Gratidão Financeira' },
-    { id: '7', texto: 'Eu administro com alegria cada valor que entra na minha vida.', categoria: 'Gestão Alegre' },
-    { id: '8', texto: 'Meus investimentos crescem harmoniosamente com minha energia positiva.', categoria: 'Investimentos' },
-    { id: '9', texto: 'Eu sou um ímã poderoso para oportunidades de prosperidade.', categoria: 'Atração Magnética' },
-    { id: '10', texto: 'Cada despesa que faço retorna multiplicada em bênçãos.', categoria: 'Abundância Circular' },
-    { id: '11', texto: 'Eu vivo com abundância em todas as áreas da minha vida.', categoria: 'Vida Abundante' },
-    { id: '12', texto: 'Minhas crenças positivas criam realidade financeira próspera.', categoria: 'Crenças Positivas' },
-    { id: '13', texto: 'Eu mereço e recebo prosperidade infinita em minha jornada.', categoria: 'Merecimento' },
-    { id: '14', texto: 'Minha mente está alinhada com a frequência da abundância.', categoria: 'Alinhamento Mental' },
-    { id: '15', texto: 'Eu sou financeiramente livre e ajudo outros a serem também.', categoria: 'Liberdade Financeira' },
-    { id: '16', texto: 'Cada pensamento próspero manifesta-se em realidade tangível.', categoria: 'Manifestação Consciente' },
-    { id: '17', texto: 'Eu escolho abundância em cada decisão que tomo.', categoria: 'Escolhas Prósperas' },
-    { id: '18', texto: 'Minha energia financeira flui livremente e abundantemente.', categoria: 'Fluxo Energético' },
-    { id: '19', texto: 'Eu sou grato(a) pelo dinheiro que tenho e pelo que está vindo.', categoria: 'Gratidão Presente' },
-    { id: '20', texto: 'Minha prosperidade beneficia a todos ao meu redor.', categoria: 'Abundância Compartilhada' },
-    { id: '21', texto: 'Eu vivo em harmonia perfeita com a lei da prosperidade universal.', categoria: 'Harmonia Universal' }
+    { id: '1', texto: 'I attract abundance with naturalness and joy in my life.', categoria: 'Basic Prosperity' },
+    { id: '2', texto: 'Every dollar that enters my life multiplies abundantly.', categoria: 'Basic Prosperity' },
+    { id: '3', texto: 'I am grateful for every financial opportunity that manifests.', categoria: 'Financial Gratitude' },
+    { id: '4', texto: 'I make intelligent financial decisions that generate prosperity.', categoria: 'Conscious Action' },
+    { id: '5', texto: 'My abundance energy attracts more prosperity every day.', categoria: 'Manifestation' },
+    { id: '6', texto: 'I celebrate every small financial victory with deep gratitude.', categoria: 'Financial Gratitude' },
+    { id: '7', texto: 'I manage with joy every value that enters my life.', categoria: 'Joyful Management' },
+    { id: '8', texto: 'My investments grow harmoniously with my positive energy.', categoria: 'Investments' },
+    { id: '9', texto: 'I am a powerful magnet for prosperity opportunities.', categoria: 'Magnetic Attraction' },
+    { id: '10', texto: 'Every expense I make returns multiplied in blessings.', categoria: 'Circular Abundance' },
+    { id: '11', texto: 'I live with abundance in all areas of my life.', categoria: 'Abundant Life' },
+    { id: '12', texto: 'My positive beliefs create prosperous financial reality.', categoria: 'Positive Beliefs' },
+    { id: '13', texto: 'I deserve and receive infinite prosperity in my journey.', categoria: 'Deserving' },
+    { id: '14', texto: 'My mind is aligned with the frequency of abundance.', categoria: 'Mental Alignment' },
+    { id: '15', texto: 'I am financially free and help others be too.', categoria: 'Financial Freedom' },
+    { id: '16', texto: 'Every prosperous thought manifests in tangible reality.', categoria: 'Conscious Manifestation' },
+    { id: '17', texto: 'I choose abundance in every decision I make.', categoria: 'Prosperous Choices' },
+    { id: '18', texto: 'My financial energy flows freely and abundantly.', categoria: 'Energy Flow' },
+    { id: '19', texto: 'I am grateful for the money I have and for what is coming.', categoria: 'Present Gratitude' },
+    { id: '20', texto: 'My prosperity benefits everyone around me.', categoria: 'Shared Abundance' },
+    { id: '21', texto: 'I live in perfect harmony with the universal law of prosperity.', categoria: 'Universal Harmony' }
   ];
 
-  // Conteúdo educativo sobre crenças
+  // Educational content about beliefs
   const conteudoEducativo = [
     {
-      titulo: 'O Mito "Dinheiro é Sujo"',
-      descricao: 'Como essa crença inconsciente bloqueia sua prosperidade e como reprogramá-la.',
+      titulo: 'The Myth "Money is Dirty"',
+      descricao: 'How this unconscious belief blocks your prosperity and how to reprogram it.',
       pontos: [
-        'Origem histórica dessa crença no puritanismo',
-        'Como ela cria culpa inconsciente nas decisões financeiras',
-        'Exercícios práticos para liberar essa crença limitante'
+        'Historical origin of this belief in Puritanism',
+        'How it creates unconscious guilt in financial decisions',
+        'Practical exercises to release this limiting belief'
       ]
     },
     {
-      titulo: 'Espiritualidade vs Prosperidade',
-      descricao: 'Por que muitas pessoas espiritualizadas têm dificuldades financeiras.',
+      titulo: 'Spirituality vs Prosperity',
+      descricao: 'Why many spiritual people have financial difficulties.',
       pontos: [
-        'O equívoco de que "espiritual = pobre"',
-        'Como alinhar prosperidade material com crescimento espiritual',
-        'Exemplos de mestres espirituais prósperos'
+        'The misconception that "spiritual = poor"',
+        'How to align material prosperity with spiritual growth',
+        'Examples of prosperous spiritual masters'
       ]
     },
     {
-      titulo: 'A Traição das "Vítimas Financeiras"',
-      descricao: 'Como o papel de vítima mantém você na escassez.',
+      titulo: 'The Betrayal of "Financial Victims"',
+      descricao: 'How the victim role keeps you in scarcity.',
       pontos: [
-        'Sinais de que você está no modo "vítima financeira"',
-        'Como assumir responsabilidade pela sua prosperidade',
-        'Passos práticos para sair do ciclo de vitimização'
+        'Signs that you are in "financial victim" mode',
+        'How to take responsibility for your prosperity',
+        'Practical steps to exit the victimization cycle'
       ]
     }
   ];
 
-  // Playlist de prosperidade
+  // Prosperity playlist
   const playlistMusicas = [
     {
-      titulo: 'Om (528Hz) - Frequência da Cura',
-      artista: 'Frequências Sagradas',
+      titulo: 'Om (528Hz) - Healing Frequency',
+      artista: 'Sacred Frequencies',
       duracao: '15:30',
       frequencia: '528Hz',
-      beneficio: 'Cura celular e regeneração',
+      beneficio: 'Cellular healing and regeneration',
       spotifyUrl: '#',
       youtubeUrl: '#'
     },
     {
-      titulo: 'Abundância Cósmica',
-      artista: 'Música para Manifestação',
+      titulo: 'Cosmic Abundance',
+      artista: 'Manifestation Music',
       duracao: '12:45',
       frequencia: '639Hz',
-      beneficio: 'Harmoniza relacionamentos e conexões',
+      beneficio: 'Harmonizes relationships and connections',
       spotifyUrl: '#',
       youtubeUrl: '#'
     },
     {
-      titulo: 'Fluxo da Prosperidade',
-      artista: 'Frequências de Abundância',
+      titulo: 'Flow of Prosperity',
+      artista: 'Abundance Frequencies',
       duracao: '18:20',
       frequencia: '528Hz + 639Hz',
-      beneficio: 'Atrai prosperidade e harmonia',
+      beneficio: 'Attracts prosperity and harmony',
       spotifyUrl: '#',
       youtubeUrl: '#'
     },
     {
-      titulo: 'Meditação da Manifestação',
-      artista: 'Centro de Energia',
+      titulo: 'Manifestation Meditation',
+      artista: 'Energy Center',
       duracao: '22:10',
       frequencia: '432Hz',
-      beneficio: 'Alinha intenções com o universo',
+      beneficio: 'Aligns intentions with the universe',
       spotifyUrl: '#',
       youtubeUrl: '#'
     },
     {
-      titulo: 'Riqueza Interior',
-      artista: 'Abundância Sonora',
+      titulo: 'Inner Wealth',
+      artista: 'Sonic Abundance',
       duracao: '16:55',
       frequencia: '528Hz',
-      beneficio: 'Ativa o centro da prosperidade',
+      beneficio: 'Activates the prosperity center',
       spotifyUrl: '#',
       youtubeUrl: '#'
     }
@@ -151,32 +151,32 @@ export default function BonusPage() {
   const bonusItems: BonusItem[] = [
     {
       id: 'ebook',
-      titulo: 'Mini E-book: 21 Afirmações de Prosperidade',
-      descricao: 'Afirmações comportamentais que reprogramam suas crenças financeiras inconscientes.',
+      titulo: 'Mini E-book: 21 Prosperity Affirmations',
+      descricao: 'Behavioral affirmations that reprogram your unconscious financial beliefs.',
       icone: BookOpen,
       tipo: 'ebook',
       unlocked: true,
-      beneficio: 'Reprogramação mental automática através de frases que geram ação real.'
+      beneficio: 'Automatic mental reprogramming through phrases that generate real action.'
     },
     {
       id: 'conteudo',
-      titulo: 'Conteúdo Educativo Exclusivo',
-      descricao: 'Desmistifique crenças limitantes sobre dinheiro e espiritualidade.',
+      titulo: 'Exclusive Educational Content',
+      descricao: 'Debunk limiting beliefs about money and spirituality.',
       icone: Lightbulb,
       tipo: 'conteudo',
       unlocked: true,
-      beneficio: 'Transformação mental imediata com conhecimento prático e aplicável.'
+      beneficio: 'Immediate mental transformation with practical and applicable knowledge.'
     },
     {
       id: 'playlist',
-      titulo: 'Playlist "Frequência da Prosperidade"',
-      descricao: '20 faixas com frequências 528Hz, 639Hz e sons calmantes para manifestação.',
+      titulo: '"Prosperity Frequency" Playlist',
+      descricao: '20 tracks with 528Hz, 639Hz frequencies and soothing sounds for manifestation.',
       icone: Music,
       tipo: 'playlist',
       unlocked: true,
       spotifyUrl: '#',
       youtubeUrl: '#',
-      beneficio: 'Cria ritual de uso: escute enquanto organiza finanças para potencializar manifestação.'
+      beneficio: 'Creates usage ritual: listen while organizing finances to enhance manifestation.'
     }
   ];
 
@@ -188,41 +188,41 @@ export default function BonusPage() {
             <div className="text-center">
               <div className="text-4xl mb-4">📖</div>
               <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                21 Afirmações de Prosperidade
+                21 Prosperity Affirmations
               </h2>
               <p className="text-gray-600 mb-6">
-                Afirmações comportamentais que reprogramam suas crenças financeiras
+                Behavioral affirmations that reprogram your financial beliefs
               </p>
             </div>
 
-            {/* Navegação de afirmações */}
+            {/* Affirmation navigation */}
             <div className="flex justify-between items-center mb-6">
               <Button
                 onClick={() => setAfirmacaoAtual(Math.max(0, afirmacaoAtual - 1))}
                 disabled={afirmacaoAtual === 0}
                 variant="outline"
               >
-                Anterior
+                Previous
               </Button>
               <span className="text-sm text-gray-600">
-                {afirmacaoAtual + 1} de {afirmacoesEbook.length}
+                {afirmacaoAtual + 1} of {afirmacoesEbook.length}
               </span>
               <Button
                 onClick={() => setAfirmacaoAtual(Math.min(afirmacoesEbook.length - 1, afirmacaoAtual + 1))}
                 disabled={afirmacaoAtual === afirmacoesEbook.length - 1}
                 variant="outline"
               >
-                Próxima
+                Next
               </Button>
             </div>
 
-            {/* Afirmação atual */}
+            {/* Current affirmation */}
             <Card className="bg-gradient-to-r from-violet-50 to-purple-50 border-violet-200">
               <CardContent className="pt-6 pb-6">
                 <div className="text-center">
                   <div className="text-3xl mb-4">✨</div>
                   <p className="text-xl font-medium text-violet-900 mb-4">
-                    &quot;{afirmacoesEbook[afirmacaoAtual].texto}&quot;
+                    "{afirmacoesEbook[afirmacaoAtual].texto}"
                   </p>
                   <Badge className="bg-violet-100 text-violet-700">
                     {afirmacoesEbook[afirmacaoAtual].categoria}
@@ -231,31 +231,31 @@ export default function BonusPage() {
               </CardContent>
             </Card>
 
-            {/* Dicas de uso */}
+            {/* Usage tips */}
             <Card className="bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200">
               <CardHeader>
                 <CardTitle className="flex items-center text-lg">
                   <Zap className="w-5 h-5 text-amber-500 mr-2" />
-                  Como Usar Essas Afirmações
+                  How to Use These Affirmations
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    Repita 3x pela manhã ao acordar
+                    Repeat 3x in the morning upon waking
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    Use durante organização financeira
+                    Use during financial organization
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    Repita antes de dormir para programação mental
+                    Repeat before sleeping for mental programming
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    Combine com respiração profunda para maior impacto
+                    Combine with deep breathing for greater impact
                   </li>
                 </ul>
               </CardContent>
@@ -263,7 +263,7 @@ export default function BonusPage() {
 
             <Button className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700">
               <Download className="w-4 h-4 mr-2" />
-              Baixar E-book Completo (PDF)
+              Download Complete E-book (PDF)
             </Button>
           </div>
         );
@@ -274,10 +274,10 @@ export default function BonusPage() {
             <div className="text-center">
               <div className="text-4xl mb-4">💡</div>
               <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                Conteúdo Educativo Exclusivo
+                Exclusive Educational Content
               </h2>
               <p className="text-gray-600 mb-6">
-                Desmistificando crenças que bloqueiam sua prosperidade
+                Debunking beliefs that block your prosperity
               </p>
             </div>
 
@@ -307,15 +307,15 @@ export default function BonusPage() {
                 <div className="text-center">
                   <div className="text-3xl mb-3">🌱</div>
                   <h3 className="font-semibold text-emerald-900 mb-2">
-                    Transformação Mental Imediata
+                    Immediate Mental Transformation
                   </h3>
                   <p className="text-sm text-emerald-700 mb-4">
-                    Este conteúdo foi desenvolvido para gerar mudança comportamental rápida,
-                    combinando psicologia positiva com princípios práticos de finanças conscientes.
+                    This content was developed to generate rapid behavioral change,
+                    combining positive psychology with practical principles of conscious finances.
                   </p>
                   <Button className="bg-emerald-500 hover:bg-emerald-600">
                     <Download className="w-4 h-4 mr-2" />
-                    Baixar Guia Completo
+                    Download Complete Guide
                   </Button>
                 </div>
               </CardContent>
@@ -329,44 +329,44 @@ export default function BonusPage() {
             <div className="text-center">
               <div className="text-4xl mb-4">🎵</div>
               <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                Playlist "Frequência da Prosperidade"
+                "Prosperity Frequency" Playlist
               </h2>
               <p className="text-gray-600 mb-6">
-                20 faixas com frequências sagradas para manifestação e abundância
+                20 tracks with sacred frequencies for manifestation and abundance
               </p>
             </div>
 
-            {/* Benefícios */}
+            {/* Benefits */}
             <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
               <CardHeader>
                 <CardTitle className="flex items-center text-lg">
                   <Sparkles className="w-5 h-5 text-blue-500 mr-2" />
-                  Por que essa playlist funciona?
+                  Why does this playlist work?
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <strong>528Hz:</strong> Frequência da cura e regeneração celular
+                    <strong>528Hz:</strong> Frequency of healing and cellular regeneration
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <strong>639Hz:</strong> Harmoniza relacionamentos e conexões prósperas
+                    <strong>639Hz:</strong> Harmonizes relationships and prosperous connections
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <strong>432Hz:</strong> Alinha intenções com o fluxo universal
+                    <strong>432Hz:</strong> Aligns intentions with universal flow
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                    Sons calmantes criam estado meditativo ideal para manifestação
+                    Soothing sounds create ideal meditative state for manifestation
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
-            {/* Lista de músicas */}
+            {/* Music list */}
             <div className="space-y-3">
               {playlistMusicas.map((musica, index) => (
                 <Card key={index} className="hover:shadow-md transition-shadow">
@@ -408,11 +408,11 @@ export default function BonusPage() {
             <div className="grid grid-cols-1 gap-3">
               <Button className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700">
                 <Music className="w-4 h-4 mr-2" />
-                Ouvir no Spotify
+                Listen on Spotify
               </Button>
               <Button variant="outline" className="w-full">
                 <Play className="w-4 h-4 mr-2" />
-                Ouvir no YouTube
+                Listen on YouTube
               </Button>
             </div>
 
@@ -421,8 +421,8 @@ export default function BonusPage() {
                 <div className="text-center">
                   <div className="text-2xl mb-2">🎧</div>
                   <p className="text-sm text-purple-700">
-                    <strong>Dica:</strong> Use fones de ouvido e escute enquanto organiza suas finanças.
-                    As frequências potencializam sua energia de manifestação!
+                    <strong>Tip:</strong> Use headphones and listen while organizing your finances.
+                    The frequencies enhance your manifestation energy!
                   </p>
                 </div>
               </CardContent>
@@ -436,10 +436,10 @@ export default function BonusPage() {
             <div className="text-center">
               <div className="text-4xl mb-4">🎁</div>
               <h1 className="text-2xl font-bold text-gray-800 mb-2">
-                Bônus Exclusivos
+                Exclusive Bonuses
               </h1>
               <p className="text-gray-600">
-                Conteúdo premium para acelerar sua jornada de abundância
+                Premium content to accelerate your abundance journey
               </p>
             </div>
 
@@ -476,13 +476,13 @@ export default function BonusPage() {
                             <>
                               <Badge className="bg-emerald-100 text-emerald-700">
                                 <CheckCircle className="w-3 h-3 mr-1" />
-                                Desbloqueado
+                                Unlocked
                               </Badge>
                               <ArrowRight className="w-4 h-4 text-emerald-500" />
                             </>
                           ) : (
                             <Badge variant="outline">
-                              Em breve
+                              Coming Soon
                             </Badge>
                           )}
                         </div>
@@ -498,10 +498,10 @@ export default function BonusPage() {
                 <div className="text-center">
                   <div className="text-2xl mb-2">⭐</div>
                   <p className="text-amber-800 font-medium">
-                    "Cada bônus foi criado para potencializar sua energia de manifestação"
+                    "Each bonus was created to enhance your manifestation energy"
                   </p>
                   <p className="text-sm text-amber-600 mt-2">
-                    Use-os diariamente para resultados extraordinários! ✨
+                    Use them daily for extraordinary results! ✨
                   </p>
                 </div>
               </CardContent>
@@ -514,7 +514,7 @@ export default function BonusPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4">
       <div className="max-w-md mx-auto pt-8 pb-24">
-        {/* Header com botão voltar */}
+        {/* Header with back button */}
         {selectedBonus && (
           <div className="mb-6">
             <Button
@@ -522,7 +522,7 @@ export default function BonusPage() {
               variant="ghost"
               className="mb-4"
             >
-              ← Voltar aos Bônus
+              ← Back to Bonuses
             </Button>
           </div>
         )}
