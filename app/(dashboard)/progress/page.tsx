@@ -445,7 +445,7 @@ export default function ProgressPage() {
             <div className="text-center">
               <div className="text-3xl mb-2">🌟</div>
               <p className="text-violet-800 font-medium mb-2">
-                &quot;Each level conquered is a manifestation of your inner abundance&quot;
+                "Each level conquered is a manifestation of your inner abundance"
               </p>
               <p className="text-sm text-violet-600">
                 Continue nurturing your conscious wealth journey! 💰✨
