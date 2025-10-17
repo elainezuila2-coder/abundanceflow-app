@@ -19,6 +19,7 @@ import {
   Heart,
   Zap
 } from 'lucide-react';
+import React from 'react';
 
 interface UserProgress {
   nivel: number;
@@ -36,7 +37,7 @@ interface Conquista {
   id: string;
   titulo: string;
   descricao: string;
-  icone: any;
+  icone: React.ComponentType<{ className?: string }>;
   conquistada: boolean;
   cor: string;
   pontos: number;
@@ -191,10 +192,10 @@ export default function ProgressPage() {
   // Ranking competitivo (simulado)
   const rankingUsuarios: UsuarioRanking[] = [
     { nome: 'You', nivel: userProgress.nivel, pontos: userProgress.pontos, avatar: '👤', conquistadoHoje: true },
-    { nome: 'Anna Silva', nivel: 5, pontos: 2100, avatar: '👩', conquistadoHoje: false },
-    { nome: 'Carlos Santos', nivel: 4, pontos: 1850, avatar: '👨', conquistadoHoje: true },
-    { nome: 'Marina Costa', nivel: 3, pontos: 1420, avatar: '👩‍💼', conquistadoHoje: false },
-    { nome: 'Roberto Lima', nivel: 4, pontos: 1680, avatar: '👨‍💻', conquistadoHoje: true },
+    { nome: 'Sarah Johnson', nivel: 5, pontos: 2100, avatar: '👩', conquistadoHoje: false },
+    { nome: 'Michael Davis', nivel: 4, pontos: 1850, avatar: '👨', conquistadoHoje: true },
+    { nome: 'Emily Wilson', nivel: 3, pontos: 1420, avatar: '👩‍💼', conquistadoHoje: false },
+    { nome: 'David Brown', nivel: 4, pontos: 1680, avatar: '👨‍💻', conquistadoHoje: true },
   ];
 
   // Selecionar afirmação baseada no streak
@@ -393,7 +394,7 @@ export default function ProgressPage() {
                       </p>
                       <div className="flex items-center gap-2 mt-1">
                         <Badge variant="outline" className="text-xs">
-                          +{conquista.pontos} pontos
+                          +{conquista.pontos} points
                         </Badge>
                         <Badge variant="secondary" className="text-xs">
                           {conquista.categoria}

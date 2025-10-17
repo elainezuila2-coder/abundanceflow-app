@@ -53,13 +53,13 @@ export default function HomePage() {
       const savedData = localStorage.getItem('rendaData')
       if (savedData) {
         const data = JSON.parse(savedData)
-        setTotalIncome(data.rendaTotal || data.totalIncome || 0)
+        setTotalIncome(data.totalIncome || data.rendaTotal || 0)
         
         // Usar os baldes já calculados na página de renda
         setBuckets({
-          essentials: data.essenciais || data.essentials || 0,
-          desires: data.prazeres || data.desires || 0, 
-          abundance: data.abundancia || data.abundance || 0
+          essentials: data.essentials || data.essenciais || 0,
+          desires: data.desires || data.prazeres || 0, 
+          abundance: data.abundance || data.abundancia || 0
         })
       }
     }
@@ -129,9 +129,9 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* Baldes da Prosperidade */}
+              {/* Prosperity Buckets */}
               <div className="grid grid-cols-3 gap-3 mb-6">
-                {/* Balde Essenciais - Dourado */}
+                {/* Essentials Bucket - Gold */}
                 <div className="bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/30 dark:to-amber-800/30 p-4 rounded-xl border border-amber-200 dark:border-amber-700/50">
                   <div className="text-center">
                     <div className="w-8 h-8 bg-amber-500 dark:bg-amber-400 rounded-full mx-auto mb-2 flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Balde Prazeres - Violeta */}
+                {/* Pleasures Bucket - Purple */}
                 <div className="bg-gradient-to-br from-purple-100 to-violet-200 dark:from-purple-900/30 dark:to-violet-800/30 p-4 rounded-xl border border-purple-200 dark:border-purple-700/50">
                   <div className="text-center">
                     <div className="w-8 h-8 bg-purple-500 dark:bg-purple-400 rounded-full mx-auto mb-2 flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Balde Abundância - Verde Esmeralda */}
+                {/* Abundance Bucket - Emerald Green */}
                 <div className="bg-gradient-to-br from-emerald-100 to-green-200 dark:from-emerald-900/30 dark:to-green-800/30 p-4 rounded-xl border border-emerald-200 dark:border-emerald-700/50">
                   <div className="text-center">
                     <div className="w-8 h-8 bg-emerald-500 dark:bg-emerald-400 rounded-full mx-auto mb-2 flex items-center justify-center">
@@ -174,7 +174,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Medidor de Abundância - Copo Enchendo */}
+              {/* Abundance Meter - Filling Cup */}
               <div className="bg-gradient-to-br from-emerald-50 to-green-100 dark:from-emerald-950/50 dark:to-green-900/30 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-700/50 mb-6">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
@@ -182,14 +182,14 @@ export default function HomePage() {
                     Cup of Abundance
                   </h2>
                   <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                    {Math.round((buckets.abundance / Math.max(totalIncome * 0.2, 1)) * 100)}% filled
+                    {totalIncome > 0 ? Math.round((buckets.abundance / (totalIncome * 0.2)) * 100) : 0}% filled
                   </span>
                 </div>
                 
                 <div className="relative h-32 bg-emerald-100 dark:bg-emerald-900/20 rounded-2xl overflow-hidden border-2 border-emerald-200 dark:border-emerald-700">
                   <div 
                     className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-500 via-emerald-400 to-emerald-300 dark:from-emerald-600 dark:via-emerald-500 dark:to-emerald-400 transition-all duration-1000 ease-out"
-                    style={{ height: `${Math.min((buckets.abundance / Math.max(totalIncome * 0.2, 1)) * 100, 100)}%` }}
+                    style={{ height: `${totalIncome > 0 ? Math.min((buckets.abundance / (totalIncome * 0.2)) * 100, 100) : 0}%` }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 animate-pulse" />
                   </div>
@@ -198,7 +198,7 @@ export default function HomePage() {
                       {formatCurrency(buckets.abundance)}
                     </span>
                   </div>
-                  {/* Ondas da Abundância */}
+                  {/* Abundance Waves */}
                   <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-green-300 to-emerald-400 dark:from-emerald-500 dark:via-green-400 dark:to-emerald-500 opacity-60 animate-pulse" />
                 </div>
                 
@@ -207,7 +207,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Micro-ação LoA do Dia */}
+              {/* LoA Daily Micro-Action */}
               <div className="bg-gradient-to-r from-purple-100 via-violet-50 to-purple-100 dark:from-purple-900/30 dark:via-violet-900/20 dark:to-purple-900/30 p-6 rounded-2xl border border-purple-200 dark:border-purple-700/50 mb-6">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-violet-600 dark:from-purple-400 dark:to-violet-500 rounded-full flex items-center justify-center flex-shrink-0">
@@ -227,7 +227,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Mensagem Motivacional */}
+              {/* Motivational Message */}
               <div className="bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-900/20 dark:to-yellow-900/20 p-6 rounded-2xl border border-amber-200 dark:border-amber-700/50 text-center">
                 <h3 className="font-bold text-amber-800 dark:text-amber-200 mb-2">
                   🌟 Abundance Energy Active
